@@ -1,0 +1,302 @@
+[
+  {
+    "tag": "01_pillar_then_stairs",
+    "instr": "先绕过前面的柱子，再上下楼梯",
+    "start_pos": [
+      -2.78,
+      0.0,
+      0.77
+    ],
+    "end_pos": [
+      10.39,
+      4.83,
+      0.74
+    ],
+    "idle_pos": [
+      10.45,
+      4.83,
+      0.77
+    ],
+    "ok": true,
+    "fell": false,
+    "idle_handoff_fell": false,
+    "coll": 0,
+    "t": 51.0,
+    "wm_p50_ms": 43.72,
+    "metrics": {
+      "subtasks_passed": [
+        true,
+        true
+      ],
+      "scheduler_transitions": 1,
+      "cup_grasped": false,
+      "cup_max_lift_m": 0.0,
+      "ftp_phase": "IDLE",
+      "ftp_peak_digits_n": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ftp_five_digit_hold_s": 0.0,
+      "ftp_peak_left_hand_n": 0.0,
+      "mimic_constraints_active": 12,
+      "max_foot_z_over_hurdle_m": 0.0,
+      "airborne_s": 0.0,
+      "teleport_count": 0,
+      "final_pos": [
+        10.388073921203613,
+        4.8278656005859375,
+        0.7402576208114624
+      ]
+    }
+  },
+  {
+    "tag": "02_wave_at_stairs_end",
+    "instr": "原地站稳并挥手打招呼",
+    "start_pos": [
+      10.45,
+      4.83,
+      0.77
+    ],
+    "end_pos": [
+      10.46,
+      4.84,
+      0.77
+    ],
+    "idle_pos": [
+      10.46,
+      4.84,
+      0.77
+    ],
+    "ok": true,
+    "fell": false,
+    "idle_handoff_fell": false,
+    "coll": 0,
+    "t": 4.8,
+    "wm_p50_ms": 47.69,
+    "metrics": {
+      "subtasks_passed": [
+        true
+      ],
+      "scheduler_transitions": 1,
+      "cup_grasped": false,
+      "cup_max_lift_m": 0.0,
+      "ftp_phase": "IDLE",
+      "ftp_peak_digits_n": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ftp_five_digit_hold_s": 0.0,
+      "ftp_peak_left_hand_n": 0.0,
+      "mimic_constraints_active": 12,
+      "max_foot_z_over_hurdle_m": 0.0,
+      "airborne_s": 0.0,
+      "teleport_count": 0,
+      "final_pos": [
+        10.459735870361328,
+        4.841246604919434,
+        0.7714970707893372
+      ]
+    }
+  },
+  {
+    "tag": "03_jump_at_stairs_end",
+    "instr": "原地屈膝跳一下",
+    "start_pos": [
+      10.46,
+      4.84,
+      0.77
+    ],
+    "end_pos": [
+      10.98,
+      4.87,
+      0.76
+    ],
+    "idle_pos": [
+      10.98,
+      4.88,
+      0.77
+    ],
+    "ok": true,
+    "fell": false,
+    "idle_handoff_fell": false,
+    "coll": 0,
+    "t": 6.7,
+    "wm_p50_ms": 59.89,
+    "metrics": {
+      "airborne_s": 0.425,
+      "max_both_feet_z_m": 0.197
+    }
+  },
+  {
+    "tag": "04_enter_room_from_north",
+    "instr": "穿过门口进入前面的房间",
+    "start_pos": [
+      10.98,
+      4.88,
+      0.77
+    ],
+    "end_pos": [
+      6.06,
+      0.2,
+      0.73
+    ],
+    "idle_pos": [
+      6.06,
+      0.2,
+      0.73
+    ],
+    "ok": true,
+    "fell": false,
+    "idle_handoff_fell": false,
+    "coll": 0,
+    "t": 38.9,
+    "wm_p50_ms": 43.45,
+    "metrics": {
+      "subtasks_passed": [
+        true
+      ],
+      "scheduler_transitions": 157,
+      "cup_grasped": false,
+      "cup_max_lift_m": 0.0,
+      "ftp_phase": "IDLE",
+      "ftp_peak_digits_n": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ftp_five_digit_hold_s": 0.0,
+      "ftp_peak_left_hand_n": 0.0,
+      "mimic_constraints_active": 12,
+      "max_foot_z_over_hurdle_m": 0.0,
+      "airborne_s": 0.0,
+      "teleport_count": 0,
+      "final_pos": [
+        6.059940814971924,
+        0.20493952929973602,
+        0.7306559681892395
+      ]
+    }
+  },
+  {
+    "tag": "05_pick_cup_from_room",
+    "instr": "帮我拿起桌子上的红色水杯",
+    "start_pos": [
+      6.06,
+      0.2,
+      0.73
+    ],
+    "end_pos": [
+      6.7,
+      0.01,
+      0.56
+    ],
+    "idle_pos": [
+      6.73,
+      -0.21,
+      0.76
+    ],
+    "ok": true,
+    "fell": false,
+    "idle_handoff_fell": false,
+    "coll": 0,
+    "t": 17.5,
+    "wm_p50_ms": 91.66,
+    "metrics": {
+      "subtasks_passed": [
+        true
+      ],
+      "scheduler_transitions": 164,
+      "cup_grasped": true,
+      "cup_max_lift_m": 0.1565,
+      "ftp_phase": "BASE_SUPPORT",
+      "ftp_peak_digits_n": [
+        18.42,
+        4.93,
+        4.42,
+        4.68,
+        5.84
+      ],
+      "ftp_five_digit_hold_s": 7.06,
+      "ftp_peak_left_hand_n": 1.54,
+      "mimic_constraints_active": 12,
+      "max_foot_z_over_hurdle_m": 0.0,
+      "airborne_s": 0.0,
+      "teleport_count": 0,
+      "final_pos": [
+        6.696755886077881,
+        0.008182232268154621,
+        0.5568596720695496
+      ]
+    }
+  },
+  {
+    "tag": "06_preview_stairs_s202688",
+    "instr": "上下楼梯",
+    "start_pos": [
+      7.2,
+      4.8,
+      0.79
+    ],
+    "end_pos": [
+      10.39,
+      4.83,
+      0.74
+    ],
+    "idle_pos": [
+      10.44,
+      4.82,
+      0.77
+    ],
+    "ok": true,
+    "fell": false,
+    "idle_handoff_fell": false,
+    "coll": 0,
+    "t": 20.7,
+    "wm_p50_ms": 40.95,
+    "metrics": {
+      "max_pelvis_z_m": 1.2453,
+      "reached_peak": true,
+      "descended": true,
+      "teleport_count": 0
+    }
+  },
+  {
+    "tag": "06_preview_stairs_s42863",
+    "instr": "上下楼梯",
+    "start_pos": [
+      7.2,
+      4.8,
+      0.79
+    ],
+    "end_pos": [
+      10.39,
+      4.83,
+      0.74
+    ],
+    "idle_pos": [
+      10.44,
+      4.82,
+      0.77
+    ],
+    "ok": true,
+    "fell": false,
+    "idle_handoff_fell": false,
+    "coll": 0,
+    "t": 20.7,
+    "wm_p50_ms": 41.03,
+    "metrics": {
+      "max_pelvis_z_m": 1.2455,
+      "reached_peak": true,
+      "descended": true,
+      "teleport_count": 0
+    }
+  }
+]

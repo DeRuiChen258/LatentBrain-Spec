@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unitree G1 世界模型大脑控制台</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121926;
+      --panel-2: #172031;
+      --border: #243148;
+      --text: #e6edf7;
+      --muted: #8a9bb5;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: grid;
+      grid-template-rows: 52px 1fr 122px;
+      height: 100vh; width: 100vw;
+      gap: 10px; padding: 10px 12px 12px 12px;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+    .brand-sub { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+    .top-badges { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; background: var(--panel-2);
+      border: 1px solid var(--border); color: var(--text); display: flex; align-items: center; gap: 6px;
+    }
+    .pill.running { border-color: var(--accent); color: var(--accent); }
+    .pill.success { border-color: var(--accent-2); color: var(--accent-2); }
+    .pill.stopped { border-color: var(--danger); color: var(--danger); }
+    .btn-estop {
+      background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger);
+      color: #fca5a5; padding: 5px 12px; border-radius: 7px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-estop:hover { background: var(--danger); color: #fff; }
+
+    .workspace { display: grid; grid-template-columns: 1fr 370px; gap: 10px; min-height: 0; }
+    .main-stage {
+      position: relative; background: #070a10; border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      user-select: none; cursor: grab;
+    }
+    .main-stage:active { cursor: grabbing; }
+    .main-stage img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .stage-overlay-top {
+      position: absolute; top: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; gap: 8px;
+    }
+    .view-tag {
+      background: rgba(11, 15, 23, 0.80); backdrop-filter: blur(6px);
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 6px 12px; border-radius: 8px;
+      font-size: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .cam-controls { pointer-events: auto; display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .mini-btn {
+      background: rgba(18, 25, 38, 0.85); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 9px; border-radius: 7px; font-size: 11px; cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn.active { border-color: var(--accent-2); color: var(--accent-2); }
+
+    .stage-overlay-bottom {
+      position: absolute; bottom: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; gap: 8px;
+    }
+    .hud-strip {
+      background: rgba(11, 15, 23, 0.82); backdrop-filter: blur(6px);
+      border: 1px solid var(--border); border-radius: 9px; padding: 8px 14px;
+      display: flex; gap: 16px; font-size: 12px;
+    }
+    .hud-kv { display: flex; flex-direction: column; gap: 2px; }
+    .hud-k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .hud-v { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 12.5px; color: var(--text); }
+
+    .sidebar { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 11px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: #cbd5e1; }
+    .ego-box {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 240px;
+      background: #06090f; border: 1px solid #2b3c58; border-radius: 9px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; align-self: center;
+    }
+    .ego-box img { width: 100%; height: 100%; object-fit: contain; }
+    .ego-badge {
+      position: absolute; bottom: 6px; left: 8px; background: rgba(11, 15, 23, 0.80);
+      padding: 2px 7px; border-radius: 5px; font-size: 10px; color: var(--accent); font-family: monospace;
+    }
+
+    /* Instruction Terrain + Mode + Visual Confirmation Card */
+    .mode-badge {
+      font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); color: #7dd3fc;
+    }
+    .mode-badge.case2 {
+      border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.14); color: #86efac;
+    }
+    .clarify-grid { display: grid; grid-template-columns: 70px 1fr; gap: 4px 8px; font-size: 11.5px; }
+    .ck { color: var(--muted); }
+    .cv { color: var(--text); font-weight: 500; word-break: break-word; }
+    .cv.ok { color: #4ade80; }
+    .cv.warn { color: #fbbf24; }
+
+    .subtask-list { display: flex; flex-direction: column; gap: 4px; max-height: 86px; overflow-y: auto; }
+    .subtask-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 8px; border-radius: 6px; background: var(--panel-2);
+      border: 1px solid var(--border); font-size: 11.5px;
+    }
+    .subtask-item.running { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .subtask-item.done { border-color: var(--accent-2); background: rgba(34, 197, 94, 0.12); }
+    .subtask-item.failed { border-color: var(--danger); background: rgba(239, 68, 68, 0.12); }
+
+    .log-card { flex: 1; min-height: 0; }
+    .log-box {
+      flex: 1; overflow-y: auto; font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      line-height: 1.42; color: #b4c2d8; background: #0a0f18; border: 1px solid #1b2538;
+      border-radius: 7px; padding: 6px 8px;
+    }
+    .log-line { margin-bottom: 3px; word-break: break-all; }
+    .log-ts { color: #64748b; margin-right: 5px; }
+    .log-cmd { color: #38bdf8; }
+    .log-ok { color: #4ade80; }
+    .log-warn { color: #fbbf24; }
+    .log-error { color: #f87171; }
+
+    .bottom-bar {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+    }
+    .presets-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .preset-chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      background: var(--panel-2); border: 1px solid var(--border); color: #cbd5e1;
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; cursor: pointer; white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--accent); color: #fff; background: rgba(56, 189, 248, 0.14); }
+    .chip.case2 { border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+    .chip.case2:hover { background: rgba(34, 197, 94, 0.18); }
+
+    .opts-inline { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .opts-inline select, .opts-inline input[type="number"] {
+      background: #0a101b; border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 3px 6px; font-size: 11px;
+    }
+    .opts-inline label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+
+    .input-row { display: flex; gap: 10px; align-items: center; }
+    .nl-input {
+      flex: 1; height: 42px; background: #090e18; border: 1.5px solid #2b3e5c; border-radius: 10px;
+      color: #f8fafc; font-size: 14px; padding: 0 14px; outline: none;
+    }
+    .nl-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    .btn-send {
+      height: 42px; padding: 0 22px; background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: none; border-radius: 10px; color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-send:hover { filter: brightness(1.12); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="statusDot"></span>
+        <span>Unitree G1 双模式决策控制终端 (Isaac Lab 3)</span>
+        <span class="brand-sub" id="modelInfo">53-DoF Inspire FTP 五指灵巧手 · 全要素综合 USD 场景 · 模式1直接调用 / 模式2 Low_Level_balance组合</span>
+      </div>
+      <div class="top-badges">
+        <div class="pill" id="statusPill">状态：<strong id="statusText">IDLE</strong></div>
+        <div class="pill">视觉门禁：<strong id="gateText">READY</strong></div>
+        <div class="pill">GPU：<strong id="gpuText">CUDA</strong></div>
+        <button class="btn-estop" onclick="triggerStop()">■ 急停 E-STOP</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Center Third-Person Motion View -->
+      <section class="main-stage" id="trackStage" title="鼠标左键拖动旋转视角，滚轮缩放">
+        <img id="trackImg" src="/stream/track" alt="第三视角运动视图" />
+        <div class="stage-overlay-top">
+          <div class="view-tag">
+            <span class="live-dot"></span>
+            <span>第三视角实时运动视图 (1280×720 HD · Isaac Lab 3 · 53-DoF Inspire FTP)</span>
+            <span style="color:#64748b">|</span>
+            <span style="color:#7dd3fc" id="activeSkillTag">stand</span>
+          </div>
+          <div class="cam-controls">
+            <button class="mini-btn" id="panoBtn" onclick="togglePanoramic()">🗺️ 全景视角: 关</button>
+            <button class="mini-btn" onclick="resetCamera()">重置视角</button>
+            <button class="mini-btn active" id="paceBtn" onclick="togglePace()">实时节拍: 开</button>
+            <button class="mini-btn" onclick="previewScene('plaza')">广场</button>
+            <button class="mini-btn" onclick="previewScene('jump_obstacle')">障碍栏</button>
+            <button class="mini-btn" onclick="previewScene('enter_room')">房间</button>
+            <button class="mini-btn" onclick="previewScene('pick_cup')">水杯</button>
+            <button class="mini-btn" onclick="previewScene('avoid_obstacle')">柱阵</button>
+            <button class="mini-btn" onclick="previewScene('stairs')">楼梯</button>
+            <button class="mini-btn" onclick="previewScene('complex_terrain')">复杂地形</button>
+          </div>
+        </div>
+        <div class="stage-overlay-bottom">
+          <div class="hud-strip">
+            <div class="hud-kv"><span class="hud-k">仿真时间</span><span class="hud-v" id="hudTime">0.00 s</span></div>
+            <div class="hud-kv"><span class="hud-k">世界模型 CEM</span><span class="hud-v" id="hudMs">0.0 ms</span></div>
+            <div class="hud-kv"><span class="hud-k">调度切换</span><span class="hud-v" id="hudTrans">0 次</span></div>
+            <div class="hud-kv"><span class="hud-k">基座位置 (m)</span><span class="hud-v" id="hudPos">0.00, 0.00, 0.78</span></div>
+            <div class="hud-kv"><span class="hud-k">倾角 / 碰撞</span><span class="hud-v" id="hudSafety">0.00 rad / 0</span></div>
+          </div>
+          <div class="view-tag" style="font-size:11px; color:#94a3b8">左键拖动旋转视角 · 滚轮缩放</div>
+        </div>
+      </section>
+
+      <!-- Side Column: Small Ego RGB Window + Instruction Terrain/Mode + Logs -->
+      <aside class="sidebar">
+        <div class="card">
+          <div class="card-header">
+            <span>第一视角 RGB 小窗 (torso_link)</span>
+            <button class="mini-btn active" id="gridBtn" onclick="toggleGrid()">空间网格: 开</button>
+          </div>
+          <div class="ego-box">
+            <img id="egoImg" src="/stream/ego" alt="RGB第一视角" />
+            <span class="ego-badge">128×128 RGB-D → 视觉确认 &amp; DINOv2</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span>指令层解析 &amp; 视觉确认门禁</span>
+            <span style="color:#64748b;font-weight:400" id="stepCounter">Step 0/0</span>
+          </div>
+          <div class="mode-badge" id="modeBadge">模式 1：视觉确认后直接调用既有动作</div>
+          <div class="clarify-grid">
+            <span class="ck">明确地形</span><span class="cv" id="terrainVal">平坦地面 (flat)</span>
+            <span class="ck">视觉确认</span><span class="cv" id="visualVal">就绪，待指令触发</span>
+          </div>
+          <div class="subtask-list" id="subtaskList">
+            <div class="subtask-item" style="color:#64748b">等待自然语言指令…</div>
+          </div>
+        </div>
+
+        <div class="card log-card">
+          <div class="card-header">
+            <span>决策与执行日志</span>
+            <span id="videoHint" style="color:#4ade80;font-size:10px;font-weight:400"></span>
+          </div>
+          <div class="log-box" id="logBox"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Natural-Language Input Bar -->
+    <footer class="bottom-bar">
+      <div class="presets-row">
+        <div class="preset-chips">
+          <button class="chip" onclick="sendPreset('原地站稳并挥手打招呼')">👋 [模式1] G1挥手</button>
+          <button class="chip" onclick="sendPreset('原地屈膝跳一下')">⬆️ [模式1] WBC跳跃</button>
+          <button class="chip" onclick="sendPreset('拿起桌上的红色水杯')">🥤 [模式1] IK拿水杯</button>
+          <button class="chip" onclick="sendPreset('走上楼梯并安全下楼')">🪜 [模式1] 上下楼梯</button>
+          <button class="chip" onclick="sendPreset('穿过门口进入前面的房间')">🚪 [模式1] 进入房间</button>
+          <button class="chip" onclick="sendPreset('跳过前面的栏杆障碍')">🏃 [模式1] 跳障碍</button>
+          <button class="chip" onclick="sendPreset('绕过前方柱子到达绿色目标点')">🧭 [模式1] 绕柱避障</button>
+          <button class="chip case2" onclick="sendPreset('在斜坡和起伏复杂地形上走过去绕过柱子')">⛰️ [模式2] 复杂地形组合</button>
+          <button class="chip case2" onclick="sendPreset('一边往前走一边挥手打招呼')">🤝 [模式2] 边走边挥手</button>
+          <button class="chip case2" onclick="sendPreset('先穿过门口进入房间，再拿起桌上的水杯')">✨ [模式2] 进房间拿水杯</button>
+          <button class="chip case2" onclick="sendPreset('先跳过前面的栏杆障碍，再穿过门口进入房间，最后拿起桌上的红色水杯')">🏆 [模式2] 跳栏→进房→拿杯</button>
+        </div>
+        <div class="opts-inline">
+          <label>规划器
+            <select id="plannerSelect">
+              <option value="cem" selected>CEM (fp16 量化)</option>
+              <option value="mppi">MPPI (fp16 量化)</option>
+            </select>
+          </label>
+          <label>种子 <input id="seedInput" type="number" value="2026" style="width:64px" /></label>
+          <label><input id="recordCheck" type="checkbox" /> 录 MP4</label>
+        </div>
+      </div>
+      <div class="input-row">
+        <input id="nlInput" class="nl-input" type="text" autocomplete="off"
+          placeholder="输入自然语言指令（如：挥手打招呼 / 原地跳一下 / 拿起水杯 / 上下楼梯 / 走过复杂地形 / 边走边挥手 / 先进入房间再拿起桌上的水杯）..." />
+        <button class="btn-send" onclick="sendInstruction()">发送指令 ↵</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const nlInput = document.getElementById("nlInput");
+    const cmdHistory = [];
+    let histIdx = -1, showGrid = true, realtimePace = true, panoramicMode = false;
+
+    nlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); sendInstruction(); }
+      else if (e.key === "ArrowUp" && cmdHistory.length > 0) {
+        histIdx = Math.min(cmdHistory.length - 1, histIdx + 1);
+        nlInput.value = cmdHistory[cmdHistory.length - 1 - histIdx];
+      } else if (e.key === "ArrowDown") {
+        histIdx = Math.max(-1, histIdx - 1);
+        nlInput.value = histIdx === -1 ? "" : cmdHistory[cmdHistory.length - 1 - histIdx];
+      }
+    });
+
+    async function sendInstruction(overrideText = null) {
+      const text = (overrideText !== null ? overrideText : nlInput.value).trim();
+      if (!text) return;
+      if (overrideText === null) { cmdHistory.push(text); histIdx = -1; nlInput.value = ""; }
+      const seed = parseInt(document.getElementById("seedInput").value || "2026", 10);
+      const record = document.getElementById("recordCheck").checked;
+      const method = document.getElementById("plannerSelect").value;
+      await fetch("/api/command", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ instruction: text, seed, record, method }),
+      });
+    }
+    function sendPreset(text) { nlInput.value = text; sendInstruction(text); }
+    async function triggerStop() { await fetch("/api/stop", { method: "POST" }); }
+    async function previewScene(taskName) {
+      const seed = parseInt(document.getElementById("seedInput").value || "2026", 10);
+      await fetch("/api/reset", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task_name: taskName, seed }) });
+    }
+    async function resetCamera() {
+      panoramicMode = false;
+      const pbtn = document.getElementById("panoBtn");
+      if (pbtn) { pbtn.textContent = "🗺️ 全景视角: 关"; pbtn.classList.remove("active"); }
+      await fetch("/api/camera", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reset: true }) });
+    }
+    async function togglePanoramic() {
+      panoramicMode = !panoramicMode;
+      const btn = document.getElementById("panoBtn");
+      btn.textContent = `🗺️ 全景视角: ${panoramicMode ? "开" : "关"}`;
+      btn.classList.toggle("active", panoramicMode);
+      await fetch("/api/camera", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ panoramic: panoramicMode }) });
+    }
+    async function toggleGrid() {
+      showGrid = !showGrid;
+      const btn = document.getElementById("gridBtn");
+      btn.textContent = `空间网格: ${showGrid ? "开" : "关"}`;
+      btn.classList.toggle("active", showGrid);
+      await fetch("/api/camera", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ show_ego_grid: showGrid }) });
+    }
+    async function togglePace() {
+      realtimePace = !realtimePace;
+      const btn = document.getElementById("paceBtn");
+      btn.textContent = `实时节拍: ${realtimePace ? "开" : "极速"}`;
+      btn.classList.toggle("active", realtimePace);
+      await fetch("/api/camera", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ realtime_pace: realtimePace }) });
+    }
+
+    const stage = document.getElementById("trackStage");
+    let dragging = false, lastX = 0, lastY = 0;
+    stage.addEventListener("mousedown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      fetch("/api/camera", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ d_azimuth: -dx * 0.45, d_elevation: -dy * 0.30 }) });
+    });
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      fetch("/api/camera", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ d_distance: e.deltaY * 0.0025 }) });
+    }, { passive: false });
+
+    async function pollTelemetry() {
+      try {
+        const res = await fetch("/api/telemetry");
+        const d = await res.json();
+        document.getElementById("statusText").textContent = d.status;
+        const pill = document.getElementById("statusPill");
+        pill.className = "pill " + (d.status === "RUNNING" ? "running" : d.status === "SUCCESS" ? "success" : d.status === "STOPPED" ? "stopped" : "");
+        document.getElementById("gateText").textContent = d.gate_status;
+        document.getElementById("gpuText").textContent = (d.device || "CPU").replace("NVIDIA GeForce ", "");
+        document.getElementById("activeSkillTag").textContent = d.active_skill || d.active_task || "stand";
+
+        const mb = document.getElementById("modeBadge");
+        mb.textContent = d.mode_zh || d.execution_mode;
+        mb.className = "mode-badge" + (d.execution_mode === "CASE_2_COMPLEX_COMPOSED" ? " case2" : "");
+        document.getElementById("terrainVal").textContent = `${d.terrain_zh || d.terrain_type} (${d.terrain_type || "flat"})`;
+        const vv = document.getElementById("visualVal");
+        vv.textContent = d.visual_reason || (d.visual_confirmed ? "已确认" : "扫描中");
+        vv.className = "cv " + (d.visual_confirmed ? "ok" : "warn");
+
+        document.getElementById("hudTime").textContent = `${Number(d.sim_time_s || 0).toFixed(2)} s`;
+        document.getElementById("hudMs").textContent = `${Number(d.planner_ms || 0).toFixed(1)} ms`;
+        document.getElementById("hudTrans").textContent = `${d.scheduler_transitions || 0} 次`;
+        const p = d.pelvis_pos || [0, 0, 0.78];
+        document.getElementById("hudPos").textContent = `${p[0].toFixed(2)}, ${p[1].toFixed(2)}, ${p[2].toFixed(2)}`;
+        document.getElementById("hudSafety").textContent = `${Number(d.tilt_rad || 0).toFixed(2)} rad / ${d.collisions || 0}`;
+        document.getElementById("stepCounter").textContent = `Step ${d.step || 0}/${d.max_steps || 0}`;
+
+        const stList = document.getElementById("subtaskList");
+        if (d.subtasks && d.subtasks.length > 0) {
+          stList.innerHTML = d.subtasks.map((s) => {
+            const icon = s.state === "done" ? "✓" : s.state === "running" ? "▶" : s.state === "failed" ? "✗" : "○";
+            return `<div class="subtask-item ${s.state}">
+              <span>${icon} [${s.index + 1}] ${s.task_name} · ${s.clause}</span>
+              <span style="color:#94a3b8;font-family:monospace">${Math.round(s.confidence * 100)}%</span>
+            </div>`;
+          }).join("");
+        }
+        if (d.last_video) document.getElementById("videoHint").textContent = "已录 MP4";
+        const logBox = document.getElementById("logBox");
+        if (d.logs && d.logs.length > 0) {
+          const atBottom = logBox.scrollHeight - logBox.scrollTop - logBox.clientHeight < 30;
+          logBox.innerHTML = d.logs.map((l) => `<div class="log-line log-${l.level}"><span class="log-ts">[${l.ts}]</span>${l.msg}</div>`).join("");
+          if (atBottom) logBox.scrollTop = logBox.scrollHeight;
+        }
+      } catch (_) {}
+    }
+    setInterval(pollTelemetry, 200);
+    pollTelemetry();
+    nlInput.focus();
+  </script>
+</body>
+</html>

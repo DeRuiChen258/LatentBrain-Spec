@@ -1,0 +1,1112 @@
+{
+  "config_path": "configs/world_model_mamba2.yaml",
+  "cache_path": "/home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/g1_feature_cache/g1_multitask_v1_dinov2_small.pt",
+  "output_dir": "checkpoints/g1_mamba2",
+  "device": "cuda",
+  "bf16": true,
+  "total_wall_seconds": 249.08,
+  "peak_vram_mb": 1144.5,
+  "best_val_loss": 0.2351,
+  "final_val_metrics": {
+    "loss_total": 0.55951,
+    "loss_consistency": 0.04849,
+    "loss_reward": 0.04563,
+    "loss_value": 0.29473,
+    "loss_prior": 0.25006,
+    "rollout_cos_sim": 0.95156,
+    "reward_mae": 0.11368
+  },
+  "param_summary": {
+    "trainable_core_params": 6999700,
+    "trainable_core_M": 7.0,
+    "ema_shadow_params": 1338115,
+    "vision_backbone": "dinov2_small",
+    "vision_backbone_frozen_params": 22056576,
+    "vision_backbone_M": 22.057,
+    "total_inference_params": 29056276,
+    "total_inference_M": 29.056,
+    "within_5M_to_30M_budget": true
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.0002996467872876745,
+      "epoch_s": 21.3,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.28482,
+        "loss_consistency": 0.04204,
+        "loss_reward": 0.07978,
+        "loss_value": 0.07849,
+        "loss_prior": 0.00945,
+        "rollout_cos_sim": 0.95865,
+        "reward_mae": 0.24795
+      },
+      "val": {
+        "loss_total": 0.44074,
+        "loss_consistency": 0.02861,
+        "loss_reward": 0.13005,
+        "loss_value": 0.1348,
+        "loss_prior": 0.03446,
+        "rollout_cos_sim": 0.97175,
+        "reward_mae": 0.32995
+      }
+    },
+    {
+      "epoch": 2,
+      "lr": 0.00029858886996752767,
+      "epoch_s": 5.28,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.14129,
+        "loss_consistency": 0.03259,
+        "loss_reward": 0.03666,
+        "loss_value": 0.04052,
+        "loss_prior": -0.01032,
+        "rollout_cos_sim": 0.96759,
+        "reward_mae": 0.15901
+      },
+      "val": {
+        "loss_total": 0.2351,
+        "loss_consistency": 0.0328,
+        "loss_reward": 0.05165,
+        "loss_value": 0.05931,
+        "loss_prior": 0.07937,
+        "rollout_cos_sim": 0.96723,
+        "reward_mae": 0.19153
+      }
+    },
+    {
+      "epoch": 3,
+      "lr": 0.0002968314021064018,
+      "epoch_s": 6.59,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.10763,
+        "loss_consistency": 0.03154,
+        "loss_reward": 0.02742,
+        "loss_value": 0.03026,
+        "loss_prior": -0.018,
+        "rollout_cos_sim": 0.9681,
+        "reward_mae": 0.12652
+      },
+      "val": {
+        "loss_total": 0.25007,
+        "loss_consistency": 0.03269,
+        "loss_reward": 0.04488,
+        "loss_value": 0.05271,
+        "loss_prior": 0.14979,
+        "rollout_cos_sim": 0.9661,
+        "reward_mae": 0.16875
+      }
+    },
+    {
+      "epoch": 4,
+      "lr": 0.0002943829459110562,
+      "epoch_s": 5.21,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.09948,
+        "loss_consistency": 0.03163,
+        "loss_reward": 0.02516,
+        "loss_value": 0.02918,
+        "loss_prior": -0.02328,
+        "rollout_cos_sim": 0.9675,
+        "reward_mae": 0.1154
+      },
+      "val": {
+        "loss_total": 0.26756,
+        "loss_consistency": 0.03231,
+        "loss_reward": 0.03858,
+        "loss_value": 0.04391,
+        "loss_prior": 0.22837,
+        "rollout_cos_sim": 0.96695,
+        "reward_mae": 0.13849
+      }
+    },
+    {
+      "epoch": 5,
+      "lr": 0.00029125543001395666,
+      "epoch_s": 5.1,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.08929,
+        "loss_consistency": 0.03125,
+        "loss_reward": 0.02249,
+        "loss_value": 0.02653,
+        "loss_prior": -0.02696,
+        "rollout_cos_sim": 0.96773,
+        "reward_mae": 0.10262
+      },
+      "val": {
+        "loss_total": 0.24057,
+        "loss_consistency": 0.03278,
+        "loss_reward": 0.0394,
+        "loss_value": 0.04852,
+        "loss_prior": 0.16095,
+        "rollout_cos_sim": 0.96637,
+        "reward_mae": 0.1349
+      }
+    },
+    {
+      "epoch": 6,
+      "lr": 0.000287464091358177,
+      "epoch_s": 5.12,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.07709,
+        "loss_consistency": 0.03092,
+        "loss_reward": 0.01881,
+        "loss_value": 0.02343,
+        "loss_prior": -0.02976,
+        "rollout_cos_sim": 0.96809,
+        "reward_mae": 0.09287
+      },
+      "val": {
+        "loss_total": 0.30201,
+        "loss_consistency": 0.04225,
+        "loss_reward": 0.03842,
+        "loss_value": 0.05658,
+        "loss_prior": 0.25267,
+        "rollout_cos_sim": 0.95688,
+        "reward_mae": 0.15799
+      }
+    },
+    {
+      "epoch": 7,
+      "lr": 0.0002830274009645443,
+      "epoch_s": 5.08,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.06375,
+        "loss_consistency": 0.03063,
+        "loss_reward": 0.01441,
+        "loss_value": 0.02071,
+        "loss_prior": -0.03283,
+        "rollout_cos_sim": 0.96882,
+        "reward_mae": 0.07681
+      },
+      "val": {
+        "loss_total": 0.29212,
+        "loss_consistency": 0.03731,
+        "loss_reward": 0.03771,
+        "loss_value": 0.05275,
+        "loss_prior": 0.25328,
+        "rollout_cos_sim": 0.96178,
+        "reward_mae": 0.1353
+      }
+    },
+    {
+      "epoch": 8,
+      "lr": 0.00027796697394268165,
+      "epoch_s": 5.14,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.05362,
+        "loss_consistency": 0.03011,
+        "loss_reward": 0.01083,
+        "loss_value": 0.01949,
+        "loss_prior": -0.03527,
+        "rollout_cos_sim": 0.96949,
+        "reward_mae": 0.06608
+      },
+      "val": {
+        "loss_total": 0.29093,
+        "loss_consistency": 0.03894,
+        "loss_reward": 0.04181,
+        "loss_value": 0.06242,
+        "loss_prior": 0.21189,
+        "rollout_cos_sim": 0.96036,
+        "reward_mae": 0.12961
+      }
+    },
+    {
+      "epoch": 9,
+      "lr": 0.0002723074641843673,
+      "epoch_s": 5.09,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.05831,
+        "loss_consistency": 0.0334,
+        "loss_reward": 0.01038,
+        "loss_value": 0.02274,
+        "loss_prior": -0.03718,
+        "rollout_cos_sim": 0.96657,
+        "reward_mae": 0.06402
+      },
+      "val": {
+        "loss_total": 0.32396,
+        "loss_consistency": 0.04678,
+        "loss_reward": 0.03913,
+        "loss_value": 0.06858,
+        "loss_prior": 0.26067,
+        "rollout_cos_sim": 0.95254,
+        "reward_mae": 0.13056
+      }
+    },
+    {
+      "epoch": 10,
+      "lr": 0.0002660764442522517,
+      "epoch_s": 5.13,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.04374,
+        "loss_consistency": 0.02884,
+        "loss_reward": 0.00821,
+        "loss_value": 0.01815,
+        "loss_prior": -0.03935,
+        "rollout_cos_sim": 0.97139,
+        "reward_mae": 0.05481
+      },
+      "val": {
+        "loss_total": 0.30221,
+        "loss_consistency": 0.04178,
+        "loss_reward": 0.0402,
+        "loss_value": 0.06466,
+        "loss_prior": 0.23073,
+        "rollout_cos_sim": 0.95785,
+        "reward_mae": 0.12477
+      }
+    },
+    {
+      "epoch": 11,
+      "lr": 0.00025930427104910435,
+      "epoch_s": 5.1,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.03245,
+        "loss_consistency": 0.02545,
+        "loss_reward": 0.00613,
+        "loss_value": 0.0158,
+        "loss_prior": -0.04212,
+        "rollout_cos_sim": 0.97497,
+        "reward_mae": 0.04876
+      },
+      "val": {
+        "loss_total": 0.32621,
+        "loss_consistency": 0.04149,
+        "loss_reward": 0.0427,
+        "loss_value": 0.07826,
+        "loss_prior": 0.24215,
+        "rollout_cos_sim": 0.95838,
+        "reward_mae": 0.1318
+      }
+    },
+    {
+      "epoch": 12,
+      "lr": 0.00025202393792203435,
+      "epoch_s": 5.23,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.02834,
+        "loss_consistency": 0.02489,
+        "loss_reward": 0.00522,
+        "loss_value": 0.015,
+        "loss_prior": -0.04398,
+        "rollout_cos_sim": 0.9757,
+        "reward_mae": 0.04643
+      },
+      "val": {
+        "loss_total": 0.32354,
+        "loss_consistency": 0.0412,
+        "loss_reward": 0.03953,
+        "loss_value": 0.07577,
+        "loss_prior": 0.25503,
+        "rollout_cos_sim": 0.95866,
+        "reward_mae": 0.12434
+      }
+    },
+    {
+      "epoch": 13,
+      "lr": 0.0002442709139222204,
+      "epoch_s": 5.15,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.02502,
+        "loss_consistency": 0.02412,
+        "loss_reward": 0.00433,
+        "loss_value": 0.01467,
+        "loss_prior": -0.04485,
+        "rollout_cos_sim": 0.97656,
+        "reward_mae": 0.04081
+      },
+      "val": {
+        "loss_total": 0.33908,
+        "loss_consistency": 0.04341,
+        "loss_reward": 0.03872,
+        "loss_value": 0.09759,
+        "loss_prior": 0.24129,
+        "rollout_cos_sim": 0.95657,
+        "reward_mae": 0.12221
+      }
+    },
+    {
+      "epoch": 14,
+      "lr": 0.00023608297100325822,
+      "epoch_s": 5.19,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.02259,
+        "loss_consistency": 0.02399,
+        "loss_reward": 0.00363,
+        "loss_value": 0.01463,
+        "loss_prior": -0.04659,
+        "rollout_cos_sim": 0.97675,
+        "reward_mae": 0.03936
+      },
+      "val": {
+        "loss_total": 0.33903,
+        "loss_consistency": 0.04277,
+        "loss_reward": 0.0429,
+        "loss_value": 0.08842,
+        "loss_prior": 0.24412,
+        "rollout_cos_sim": 0.95698,
+        "reward_mae": 0.12334
+      }
+    },
+    {
+      "epoch": 15,
+      "lr": 0.00022749999999999995,
+      "epoch_s": 5.25,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.02508,
+        "loss_consistency": 0.02423,
+        "loss_reward": 0.00327,
+        "loss_value": 0.01803,
+        "loss_prior": -0.04745,
+        "rollout_cos_sim": 0.97651,
+        "reward_mae": 0.0375
+      },
+      "val": {
+        "loss_total": 0.34809,
+        "loss_consistency": 0.04388,
+        "loss_reward": 0.04224,
+        "loss_value": 0.09883,
+        "loss_prior": 0.24179,
+        "rollout_cos_sim": 0.95596,
+        "reward_mae": 0.12272
+      }
+    },
+    {
+      "epoch": 16,
+      "lr": 0.0002185638162844162,
+      "epoch_s": 5.12,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.0161,
+        "loss_consistency": 0.02271,
+        "loss_reward": 0.0024,
+        "loss_value": 0.01328,
+        "loss_prior": -0.04938,
+        "rollout_cos_sim": 0.97816,
+        "reward_mae": 0.03363
+      },
+      "val": {
+        "loss_total": 0.33706,
+        "loss_consistency": 0.04328,
+        "loss_reward": 0.04077,
+        "loss_value": 0.09646,
+        "loss_prior": 0.23155,
+        "rollout_cos_sim": 0.95653,
+        "reward_mae": 0.12074
+      }
+    },
+    {
+      "epoch": 17,
+      "lr": 0.0002093179560453072,
+      "epoch_s": 5.16,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.01341,
+        "loss_consistency": 0.02126,
+        "loss_reward": 0.00229,
+        "loss_value": 0.01265,
+        "loss_prior": -0.05015,
+        "rollout_cos_sim": 0.97966,
+        "reward_mae": 0.03234
+      },
+      "val": {
+        "loss_total": 0.35401,
+        "loss_consistency": 0.04422,
+        "loss_reward": 0.04203,
+        "loss_value": 0.09922,
+        "loss_prior": 0.25304,
+        "rollout_cos_sim": 0.95565,
+        "reward_mae": 0.1184
+      }
+    },
+    {
+      "epoch": 18,
+      "lr": 0.00019980746418436736,
+      "epoch_s": 5.14,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.01009,
+        "loss_consistency": 0.02057,
+        "loss_reward": 0.00189,
+        "loss_value": 0.01144,
+        "loss_prior": -0.05138,
+        "rollout_cos_sim": 0.98033,
+        "reward_mae": 0.02992
+      },
+      "val": {
+        "loss_total": 0.34515,
+        "loss_consistency": 0.04466,
+        "loss_reward": 0.04119,
+        "loss_value": 0.09903,
+        "loss_prior": 0.23815,
+        "rollout_cos_sim": 0.95554,
+        "reward_mae": 0.11763
+      }
+    },
+    {
+      "epoch": 19,
+      "lr": 0.0001900786748619518,
+      "epoch_s": 5.12,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.00922,
+        "loss_consistency": 0.02014,
+        "loss_reward": 0.00176,
+        "loss_value": 0.01175,
+        "loss_prior": -0.05241,
+        "rollout_cos_sim": 0.98081,
+        "reward_mae": 0.031
+      },
+      "val": {
+        "loss_total": 0.35348,
+        "loss_consistency": 0.04507,
+        "loss_reward": 0.04042,
+        "loss_value": 0.10376,
+        "loss_prior": 0.24763,
+        "rollout_cos_sim": 0.95484,
+        "reward_mae": 0.12168
+      }
+    },
+    {
+      "epoch": 20,
+      "lr": 0.0001801789857617049,
+      "epoch_s": 5.11,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.00744,
+        "loss_consistency": 0.01924,
+        "loss_reward": 0.00164,
+        "loss_value": 0.01198,
+        "loss_prior": -0.05415,
+        "rollout_cos_sim": 0.98174,
+        "reward_mae": 0.02838
+      },
+      "val": {
+        "loss_total": 0.3549,
+        "loss_consistency": 0.04501,
+        "loss_reward": 0.04166,
+        "loss_value": 0.10813,
+        "loss_prior": 0.23689,
+        "rollout_cos_sim": 0.95496,
+        "reward_mae": 0.11524
+      }
+    },
+    {
+      "epoch": 21,
+      "lr": 0.00017015662717380974,
+      "epoch_s": 5.11,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.00531,
+        "loss_consistency": 0.01831,
+        "loss_reward": 0.00148,
+        "loss_value": 0.01185,
+        "loss_prior": -0.05562,
+        "rollout_cos_sim": 0.9827,
+        "reward_mae": 0.02777
+      },
+      "val": {
+        "loss_total": 0.36134,
+        "loss_consistency": 0.04616,
+        "loss_reward": 0.04359,
+        "loss_value": 0.11601,
+        "loss_prior": 0.22402,
+        "rollout_cos_sim": 0.95353,
+        "reward_mae": 0.11775
+      }
+    },
+    {
+      "epoch": 22,
+      "lr": 0.00016006042702186265,
+      "epoch_s": 5.11,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.00343,
+        "loss_consistency": 0.01756,
+        "loss_reward": 0.00143,
+        "loss_value": 0.01129,
+        "loss_prior": -0.05657,
+        "rollout_cos_sim": 0.98347,
+        "reward_mae": 0.02692
+      },
+      "val": {
+        "loss_total": 0.3927,
+        "loss_consistency": 0.04671,
+        "loss_reward": 0.04424,
+        "loss_value": 0.13477,
+        "loss_prior": 0.24547,
+        "rollout_cos_sim": 0.95317,
+        "reward_mae": 0.12271
+      }
+    },
+    {
+      "epoch": 23,
+      "lr": 0.00014993957297813738,
+      "epoch_s": 5.13,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": 0.00132,
+        "loss_consistency": 0.01691,
+        "loss_reward": 0.00124,
+        "loss_value": 0.01057,
+        "loss_prior": -0.05725,
+        "rollout_cos_sim": 0.98413,
+        "reward_mae": 0.02474
+      },
+      "val": {
+        "loss_total": 0.35627,
+        "loss_consistency": 0.04598,
+        "loss_reward": 0.04247,
+        "loss_value": 0.13977,
+        "loss_prior": 0.17113,
+        "rollout_cos_sim": 0.95371,
+        "reward_mae": 0.11265
+      }
+    },
+    {
+      "epoch": 24,
+      "lr": 0.00013984337282619026,
+      "epoch_s": 5.13,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00011,
+        "loss_consistency": 0.01629,
+        "loss_reward": 0.00112,
+        "loss_value": 0.01009,
+        "loss_prior": -0.05745,
+        "rollout_cos_sim": 0.98471,
+        "reward_mae": 0.02358
+      },
+      "val": {
+        "loss_total": 0.40268,
+        "loss_consistency": 0.04653,
+        "loss_reward": 0.04262,
+        "loss_value": 0.16227,
+        "loss_prior": 0.21729,
+        "rollout_cos_sim": 0.95344,
+        "reward_mae": 0.11429
+      }
+    },
+    {
+      "epoch": 25,
+      "lr": 0.0001298210142382951,
+      "epoch_s": 5.25,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00126,
+        "loss_consistency": 0.0158,
+        "loss_reward": 0.0011,
+        "loss_value": 0.01021,
+        "loss_prior": -0.05891,
+        "rollout_cos_sim": 0.98518,
+        "reward_mae": 0.02328
+      },
+      "val": {
+        "loss_total": 0.39841,
+        "loss_consistency": 0.04565,
+        "loss_reward": 0.04275,
+        "loss_value": 0.14599,
+        "loss_prior": 0.24254,
+        "rollout_cos_sim": 0.95443,
+        "reward_mae": 0.11504
+      }
+    },
+    {
+      "epoch": 26,
+      "lr": 0.00011992132513804816,
+      "epoch_s": 5.12,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00407,
+        "loss_consistency": 0.01502,
+        "loss_reward": 0.001,
+        "loss_value": 0.0091,
+        "loss_prior": -0.06039,
+        "rollout_cos_sim": 0.98598,
+        "reward_mae": 0.02208
+      },
+      "val": {
+        "loss_total": 0.4163,
+        "loss_consistency": 0.04627,
+        "loss_reward": 0.0431,
+        "loss_value": 0.15793,
+        "loss_prior": 0.2518,
+        "rollout_cos_sim": 0.95374,
+        "reward_mae": 0.1142
+      }
+    },
+    {
+      "epoch": 27,
+      "lr": 0.00011019253581563264,
+      "epoch_s": 5.09,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00251,
+        "loss_consistency": 0.015,
+        "loss_reward": 0.00101,
+        "loss_value": 0.01081,
+        "loss_prior": -0.06069,
+        "rollout_cos_sim": 0.986,
+        "reward_mae": 0.02229
+      },
+      "val": {
+        "loss_total": 0.43287,
+        "loss_consistency": 0.04804,
+        "loss_reward": 0.04305,
+        "loss_value": 0.17493,
+        "loss_prior": 0.24761,
+        "rollout_cos_sim": 0.95157,
+        "reward_mae": 0.11552
+      }
+    },
+    {
+      "epoch": 28,
+      "lr": 0.00010068204395469276,
+      "epoch_s": 5.09,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00467,
+        "loss_consistency": 0.01444,
+        "loss_reward": 0.00092,
+        "loss_value": 0.00987,
+        "loss_prior": -0.06165,
+        "rollout_cos_sim": 0.98655,
+        "reward_mae": 0.02204
+      },
+      "val": {
+        "loss_total": 0.43297,
+        "loss_consistency": 0.04638,
+        "loss_reward": 0.04344,
+        "loss_value": 0.1725,
+        "loss_prior": 0.25445,
+        "rollout_cos_sim": 0.95375,
+        "reward_mae": 0.11407
+      }
+    },
+    {
+      "epoch": 29,
+      "lr": 9.143618371558376e-05,
+      "epoch_s": 5.1,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.0048,
+        "loss_consistency": 0.01445,
+        "loss_reward": 0.0009,
+        "loss_value": 0.01006,
+        "loss_prior": -0.06222,
+        "rollout_cos_sim": 0.98652,
+        "reward_mae": 0.02104
+      },
+      "val": {
+        "loss_total": 0.45216,
+        "loss_consistency": 0.04759,
+        "loss_reward": 0.04406,
+        "loss_value": 0.19638,
+        "loss_prior": 0.24016,
+        "rollout_cos_sim": 0.95228,
+        "reward_mae": 0.11536
+      }
+    },
+    {
+      "epoch": 30,
+      "lr": 8.250000000000003e-05,
+      "epoch_s": 5.11,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00592,
+        "loss_consistency": 0.01396,
+        "loss_reward": 0.00083,
+        "loss_value": 0.00984,
+        "loss_prior": -0.06275,
+        "rollout_cos_sim": 0.98703,
+        "reward_mae": 0.02056
+      },
+      "val": {
+        "loss_total": 0.46804,
+        "loss_consistency": 0.04806,
+        "loss_reward": 0.04442,
+        "loss_value": 0.20989,
+        "loss_prior": 0.24251,
+        "rollout_cos_sim": 0.95186,
+        "reward_mae": 0.11737
+      }
+    },
+    {
+      "epoch": 31,
+      "lr": 7.391702899674173e-05,
+      "epoch_s": 5.08,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00623,
+        "loss_consistency": 0.01385,
+        "loss_reward": 0.00079,
+        "loss_value": 0.0099,
+        "loss_prior": -0.06311,
+        "rollout_cos_sim": 0.98714,
+        "reward_mae": 0.01998
+      },
+      "val": {
+        "loss_total": 0.46926,
+        "loss_consistency": 0.04796,
+        "loss_reward": 0.04447,
+        "loss_value": 0.20562,
+        "loss_prior": 0.25347,
+        "rollout_cos_sim": 0.95201,
+        "reward_mae": 0.1141
+      }
+    },
+    {
+      "epoch": 32,
+      "lr": 6.572908607777955e-05,
+      "epoch_s": 5.12,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00768,
+        "loss_consistency": 0.01336,
+        "loss_reward": 0.00081,
+        "loss_value": 0.0094,
+        "loss_prior": -0.06413,
+        "rollout_cos_sim": 0.98759,
+        "reward_mae": 0.01959
+      },
+      "val": {
+        "loss_total": 0.47667,
+        "loss_consistency": 0.04784,
+        "loss_reward": 0.0444,
+        "loss_value": 0.21753,
+        "loss_prior": 0.24503,
+        "rollout_cos_sim": 0.95203,
+        "reward_mae": 0.1145
+      }
+    },
+    {
+      "epoch": 33,
+      "lr": 5.797606207796556e-05,
+      "epoch_s": 5.11,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00921,
+        "loss_consistency": 0.01303,
+        "loss_reward": 0.00071,
+        "loss_value": 0.00861,
+        "loss_prior": -0.06455,
+        "rollout_cos_sim": 0.98792,
+        "reward_mae": 0.01826
+      },
+      "val": {
+        "loss_total": 0.48395,
+        "loss_consistency": 0.0482,
+        "loss_reward": 0.04546,
+        "loss_value": 0.21716,
+        "loss_prior": 0.25534,
+        "rollout_cos_sim": 0.95161,
+        "reward_mae": 0.1157
+      }
+    },
+    {
+      "epoch": 34,
+      "lr": 5.0695728950895585e-05,
+      "epoch_s": 5.1,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00935,
+        "loss_consistency": 0.0129,
+        "loss_reward": 0.00068,
+        "loss_value": 0.00893,
+        "loss_prior": -0.06504,
+        "rollout_cos_sim": 0.98805,
+        "reward_mae": 0.01802
+      },
+      "val": {
+        "loss_total": 0.48544,
+        "loss_consistency": 0.04845,
+        "loss_reward": 0.04403,
+        "loss_value": 0.22313,
+        "loss_prior": 0.2516,
+        "rollout_cos_sim": 0.95141,
+        "reward_mae": 0.11199
+      }
+    },
+    {
+      "epoch": 35,
+      "lr": 4.3923555747748215e-05,
+      "epoch_s": 5.14,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.01012,
+        "loss_consistency": 0.01269,
+        "loss_reward": 0.00065,
+        "loss_value": 0.00864,
+        "loss_prior": -0.06552,
+        "rollout_cos_sim": 0.98826,
+        "reward_mae": 0.01761
+      },
+      "val": {
+        "loss_total": 0.50204,
+        "loss_consistency": 0.04799,
+        "loss_reward": 0.04504,
+        "loss_value": 0.23917,
+        "loss_prior": 0.24957,
+        "rollout_cos_sim": 0.95195,
+        "reward_mae": 0.1148
+      }
+    },
+    {
+      "epoch": 36,
+      "lr": 3.7692535815632644e-05,
+      "epoch_s": 5.16,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.01064,
+        "loss_consistency": 0.01245,
+        "loss_reward": 0.00059,
+        "loss_value": 0.00867,
+        "loss_prior": -0.06589,
+        "rollout_cos_sim": 0.98851,
+        "reward_mae": 0.01718
+      },
+      "val": {
+        "loss_total": 0.50765,
+        "loss_consistency": 0.04853,
+        "loss_reward": 0.04575,
+        "loss_value": 0.24423,
+        "loss_prior": 0.24679,
+        "rollout_cos_sim": 0.95137,
+        "reward_mae": 0.11609
+      }
+    },
+    {
+      "epoch": 37,
+      "lr": 3.2033026057318246e-05,
+      "epoch_s": 5.25,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.01018,
+        "loss_consistency": 0.01252,
+        "loss_reward": 0.0006,
+        "loss_value": 0.00919,
+        "loss_prior": -0.06619,
+        "rollout_cos_sim": 0.98844,
+        "reward_mae": 0.01721
+      },
+      "val": {
+        "loss_total": 0.51541,
+        "loss_consistency": 0.04878,
+        "loss_reward": 0.0455,
+        "loss_value": 0.25119,
+        "loss_prior": 0.24887,
+        "rollout_cos_sim": 0.95111,
+        "reward_mae": 0.11494
+      }
+    },
+    {
+      "epoch": 38,
+      "lr": 2.697259903545563e-05,
+      "epoch_s": 5.17,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.01044,
+        "loss_consistency": 0.01239,
+        "loss_reward": 0.00056,
+        "loss_value": 0.00925,
+        "loss_prior": -0.06642,
+        "rollout_cos_sim": 0.98857,
+        "reward_mae": 0.01698
+      },
+      "val": {
+        "loss_total": 0.5233,
+        "loss_consistency": 0.04835,
+        "loss_reward": 0.0452,
+        "loss_value": 0.25871,
+        "loss_prior": 0.25168,
+        "rollout_cos_sim": 0.95166,
+        "reward_mae": 0.11473
+      }
+    },
+    {
+      "epoch": 39,
+      "lr": 2.2535908641822903e-05,
+      "epoch_s": 5.15,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.01093,
+        "loss_consistency": 0.01224,
+        "loss_reward": 0.00051,
+        "loss_value": 0.00921,
+        "loss_prior": -0.06682,
+        "rollout_cos_sim": 0.98873,
+        "reward_mae": 0.01641
+      },
+      "val": {
+        "loss_total": 0.53004,
+        "loss_consistency": 0.04845,
+        "loss_reward": 0.04535,
+        "loss_value": 0.26543,
+        "loss_prior": 0.25092,
+        "rollout_cos_sim": 0.95159,
+        "reward_mae": 0.11411
+      }
+    },
+    {
+      "epoch": 40,
+      "lr": 1.8744569986043304e-05,
+      "epoch_s": 5.15,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.01078,
+        "loss_consistency": 0.0122,
+        "loss_reward": 0.00051,
+        "loss_value": 0.00951,
+        "loss_prior": -0.06703,
+        "rollout_cos_sim": 0.98877,
+        "reward_mae": 0.01641
+      },
+      "val": {
+        "loss_total": 0.53622,
+        "loss_consistency": 0.04864,
+        "loss_reward": 0.04525,
+        "loss_value": 0.27239,
+        "loss_prior": 0.2494,
+        "rollout_cos_sim": 0.95136,
+        "reward_mae": 0.11446
+      }
+    },
+    {
+      "epoch": 41,
+      "lr": 1.56170540889438e-05,
+      "epoch_s": 5.15,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.01051,
+        "loss_consistency": 0.01218,
+        "loss_reward": 0.00049,
+        "loss_value": 0.00997,
+        "loss_prior": -0.06729,
+        "rollout_cos_sim": 0.9888,
+        "reward_mae": 0.01617
+      },
+      "val": {
+        "loss_total": 0.54799,
+        "loss_consistency": 0.04871,
+        "loss_reward": 0.04548,
+        "loss_value": 0.28309,
+        "loss_prior": 0.2505,
+        "rollout_cos_sim": 0.95132,
+        "reward_mae": 0.114
+      }
+    },
+    {
+      "epoch": 42,
+      "lr": 1.316859789359818e-05,
+      "epoch_s": 5.14,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00987,
+        "loss_consistency": 0.01219,
+        "loss_reward": 0.00048,
+        "loss_value": 0.01065,
+        "loss_prior": -0.06735,
+        "rollout_cos_sim": 0.98879,
+        "reward_mae": 0.016
+      },
+      "val": {
+        "loss_total": 0.55133,
+        "loss_consistency": 0.04882,
+        "loss_reward": 0.04564,
+        "loss_value": 0.28629,
+        "loss_prior": 0.24988,
+        "rollout_cos_sim": 0.95115,
+        "reward_mae": 0.11452
+      }
+    },
+    {
+      "epoch": 43,
+      "lr": 1.1411130032472316e-05,
+      "epoch_s": 5.14,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00917,
+        "loss_consistency": 0.01222,
+        "loss_reward": 0.00046,
+        "loss_value": 0.01144,
+        "loss_prior": -0.0675,
+        "rollout_cos_sim": 0.98877,
+        "reward_mae": 0.01603
+      },
+      "val": {
+        "loss_total": 0.5564,
+        "loss_consistency": 0.0487,
+        "loss_reward": 0.04546,
+        "loss_value": 0.29142,
+        "loss_prior": 0.25071,
+        "rollout_cos_sim": 0.95131,
+        "reward_mae": 0.11414
+      }
+    },
+    {
+      "epoch": 44,
+      "lr": 1.0353212712325493e-05,
+      "epoch_s": 5.16,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00864,
+        "loss_consistency": 0.01221,
+        "loss_reward": 0.00045,
+        "loss_value": 0.01215,
+        "loss_prior": -0.0678,
+        "rollout_cos_sim": 0.98878,
+        "reward_mae": 0.01601
+      },
+      "val": {
+        "loss_total": 0.55171,
+        "loss_consistency": 0.04851,
+        "loss_reward": 0.0454,
+        "loss_value": 0.28765,
+        "loss_prior": 0.24953,
+        "rollout_cos_sim": 0.95151,
+        "reward_mae": 0.11384
+      }
+    },
+    {
+      "epoch": 45,
+      "lr": 1e-05,
+      "epoch_s": 5.13,
+      "peak_vram_mb": 1144.5,
+      "train": {
+        "loss_total": -0.00764,
+        "loss_consistency": 0.01226,
+        "loss_reward": 0.00045,
+        "loss_value": 0.01313,
+        "loss_prior": -0.06786,
+        "rollout_cos_sim": 0.98873,
+        "reward_mae": 0.01588
+      },
+      "val": {
+        "loss_total": 0.55951,
+        "loss_consistency": 0.04849,
+        "loss_reward": 0.04563,
+        "loss_value": 0.29473,
+        "loss_prior": 0.25006,
+        "rollout_cos_sim": 0.95156,
+        "reward_mae": 0.11368
+      }
+    }
+  ]
+}

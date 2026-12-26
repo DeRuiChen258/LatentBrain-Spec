@@ -1,0 +1,56 @@
+# Python & tooling
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.DS_Store
+Thumbs.db
+*.log
+MUJOCO_LOG.TXT
+
+# Large model weights & datasets (reproduce via scripts/quantize_models.py, train.py, rl/)
+checkpoints/**/*.pt
+checkpoints/*.pt
+checkpoints/**/*.pth
+checkpoints/**/*.onnx
+!checkpoints/rl_balance_composer_10k/policy.onnx
+!checkpoints/rl_balance_composer_10k/policy_int8.onnx
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.parquet
+
+# Locally generated USD scenes containing machine-specific absolute paths
+assets/generated/comprehensive_*/
+
+# Heavy raw video recordings & bulky run outputs (all curated GIFs & figures live in docs/media/)
+*.mp4
+results/runs/
+!results/runs/
+results/runs/*
+!results/runs/live_pose_transitions_v4/
+results/runs/live_pose_transitions_v4/*
+!results/runs/live_pose_transitions_v4/report.json
+!results/runs/clarity_guides_v2/
+results/runs/clarity_guides_v2/*
+!results/runs/clarity_guides_v2/report.json
+!results/runs/quantization_bench/
+results/runs/quantization_bench/*
+!results/runs/quantization_bench/report.json
+!results/runs/isaac_random_audit/
+results/runs/isaac_random_audit/*
+!results/runs/isaac_random_audit/audit_seed202620/
+results/runs/isaac_random_audit/audit_seed202620/*
+!results/runs/isaac_random_audit/audit_seed202620/audit_report.json
+!results/runs/isaac_random_audit/audit_seed202699/
+results/runs/isaac_random_audit/audit_seed202699/*
+!results/runs/isaac_random_audit/audit_seed202699/audit_report.json
+!results/runs/nl_eval_final/
+results/runs/nl_eval_final/*
+!results/runs/nl_eval_final/nl_suite_summary.json
+results/eval_*/

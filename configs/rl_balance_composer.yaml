@@ -1,0 +1,40 @@
+# 10,000-step PPO Residual Whole-Body Balance & Task-Composition Controller
+# Targets exact 53-DoF Inspire FTP G1 inertia model (`g1_ftp_frames.xml`, 34.7577 kg)
+# on top of Action_research `g1_flat_1.onnx` / `g1_run.onnx` base locomotion teachers.
+
+seed: 2026
+model_xml: /home/violet/WorkSpace/Code/Embedded_AI/Unitree/Visual_experiment/Visual/assets/generated/g1_ftp_frames.xml
+action_root: /home/violet/WorkSpace/Code/Embedded_AI/Unitree/Action_research
+
+env:
+  control_dt: 0.02        # 50 Hz RL residual policy
+  sim_dt: 0.004           # 250 Hz MuJoCo substeps
+  episode_steps: 200      # 4.0 s multi-transition episodes
+  residual_scale: 0.045   # surgical bounded rad offset on legs (0..11) + waist (12..14)
+  adult_speed_range: [0.85, 1.30]
+  push_prob_per_step: 0.015
+  push_force_range_n: [25.0, 75.0]
+  friction_range: [0.68, 1.05]
+
+ppo:
+  num_envs: 16
+  rollout_steps: 128      # 2,048 transitions per update for low-variance GAE
+  total_vector_steps: 10000  # 10,000+ real PPO vector steps (= 163,840 transitions across 16 envs!)
+  epochs: 4
+  minibatch_size: 256
+  lr: 1.5e-4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.15
+  entropy_coef: 0.0005
+  value_coef: 0.50
+  max_grad_norm: 0.50
+
+network:
+  obs_dim: 87
+  act_dim: 15
+  hidden_sizes: [256, 128]
+
+output:
+  dir: checkpoints/rl_balance_composer_10k
+  plot_path: results/runs/rl_balance_composer_10k/training_curves.png

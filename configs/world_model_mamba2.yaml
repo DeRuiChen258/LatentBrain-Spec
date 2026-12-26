@@ -1,0 +1,63 @@
+# Small-Scale World Model Brain Configuration (Mamba-2 / Selective SSM Dynamics)
+# Parameter budget:
+#   Frozen DINOv2-small visual backbone: ~22.06M
+#   Trainable World Model Core:          ~6.2M
+#   Total (including frozen backbone):   ~28.3M  (strictly within 5M ~ 30M)
+
+seed: 42
+device: cuda
+precision: bf16
+
+model:
+  vision_backbone: dinov2_small   # dinov2_small | resnet18 | mobilenet_v3_small
+  freeze_vision: true
+  image_size: 128
+  vision_feat_dim: 1920           # 5-region spatial pyramid (5x384) for dinov2_small
+  proprio_dim: 72
+  action_dim: 8
+  goal_raw_dim: 512               # Language embedding dimension (bge-small-zh-v1.5)
+  latent_dim: 256                 # Compact latent state z_t in [128, 512]
+  simnorm_dim: 8                  # TD-MPC2 style SimNorm group size
+  dynamics_type: mamba2           # mamba2 | gru | mlp
+  dynamics_d_model: 304
+  dynamics_d_state: 64
+  dynamics_expand: 2
+  dynamics_conv_kernel: 4
+  dynamics_num_layers: 4
+  value_ensemble_size: 3
+  hidden_dim: 384
+  ema_tau: 0.995                  # EMA target encoder momentum (with stop_gradient)
+  gamma: 0.98                     # Discount factor for temporal-difference value target
+
+training:
+  horizon: 10                     # Autoregressive open-loop rollout K in [5, 10]
+  chunk_length: 12                # SequenceChunkDataset length H >= horizon + 1
+  batch_size: 64
+  grad_accum_steps: 1
+  epochs: 40
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip_norm: 10.0
+  rho: 0.85                       # Exponential horizon decay weight for multi-step rollout
+  alpha_reward: 2.0               # Weight for L_reward
+  beta_value: 1.0                 # Weight for L_value
+  gamma_prior: 1.5                # Weight for L_prior (policy prior for CEM warm-start)
+  consistency_loss: hybrid        # hybrid (cosine + smooth_l1) | cosine | smooth_l1
+  num_workers: 4
+  use_feature_cache: true         # 8GB VRAM optimization: train directly on cached visual embeddings
+  checkpoint_dir: checkpoints/g1_mamba2
+  eval_every: 5
+
+planner:
+  method: cem                     # cem | mppi
+  horizon: 10                     # H in [5, 15]
+  num_samples: 384                # N in [256, 512]
+  num_elites: 48
+  num_iterations: 5
+  num_prior_samples: 48
+  momentum: 0.1
+  min_std: 0.05
+  max_std: 0.8
+  temperature: 0.5
+  use_bf16: true
+  gamma: 0.98

@@ -1,0 +1,22 @@
+paths:
+  decision_root: /home/violet/WorkSpace/Code/Embedded_AI/Unitree/RL/Decision-Making
+  action_research_root: /home/violet/WorkSpace/Code/Embedded_AI/Unitree/Action_research
+  visual_root: /home/violet/WorkSpace/Code/Embedded_AI/Unitree/Visual_experiment/Visual
+  data_root: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1
+
+  # Pretrained models stored under Data root
+  pretrained_dir: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/pretrained_models
+  dinov2_dir: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/pretrained_models/dinov2-small
+  bge_zh_dir: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/pretrained_models/bge-small-zh-v1.5
+
+  # Datasets stored under Data root
+  external_benchmark_dir: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/external_benchmarks/lerobot_pusht
+  g1_lerobot_wbt_dir: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/G1_Action/G1_WBT
+  g1_lerobot_manip_dir: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/G1_Action/G1_DiverseManip
+  g1_hdf5_dir: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/g1_world_model_hdf5
+  feature_cache_dir: /home/violet/WorkSpace/Data/Embodied_AI/Unitree_G1/g1_feature_cache
+
+  # Action_research specific assets & policies
+  g1_deploy_dir: /home/violet/WorkSpace/Code/Embedded_AI/Unitree/Action_research/Action/legged_rl_lab/deploy/g1_deploy
+  g1_walk_dir: /home/violet/WorkSpace/Code/Embedded_AI/Unitree/Action_research/Action/G1_Walk
+  g1_wbc_dir: /home/violet/WorkSpace/Code/Embedded_AI/Unitree/Action_research/WBC/Whole_body_control

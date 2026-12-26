@@ -1,0 +1,263 @@
+# Natural Language Task Registry, Terrain Semantics & Dual-Mode Execution Mapping
+# Preserves task IDs 0..5 for World Model compatibility while adding explicit
+# Terrain Clarification, Visual Confirmation requirements, and Case 1 vs Case 2 routing.
+
+terrains:
+  flat:
+    zh_name: 平坦地面
+    en_name: flat ground
+    is_complex: false
+    visual_cue: open_floor
+  table_cup:
+    zh_name: 桌面水杯场景
+    en_name: tabletop cup scene
+    is_complex: false
+    visual_cue: cup
+  stairs:
+    zh_name: 楼梯台阶地形
+    en_name: staircase terrain
+    is_complex: false
+    visual_cue: stairs
+  doorway_room:
+    zh_name: 门口与室内房间
+    en_name: room doorway
+    is_complex: false
+    visual_cue: doorway
+  low_obstacle:
+    zh_name: 低障碍栏地形
+    en_name: low hurdle obstacle
+    is_complex: false
+    visual_cue: hurdle
+  pillars:
+    zh_name: 柱阵避障地形
+    en_name: pillar obstacle field
+    is_complex: false
+    visual_cue: pillars
+  complex_rough:
+    zh_name: 复杂起伏地形（斜坡/不平地面/障碍/绕柱）
+    en_name: complex rough terrain (slope/uneven/obstacle/pillars)
+    is_complex: true
+    visual_cue: rough_course
+  compound_arena:
+    zh_name: 连续复合任务场地
+    en_name: continuous multi-goal compound arena
+    is_complex: true
+    visual_cue: compound_first
+
+tasks:
+  pick_cup:
+    id: 0
+    zh_name: 拿起水杯
+    en_name: pick up the cup
+    default_terrain: table_cup
+    direct_controller: Action_research/G1_Walk + Low_Level_balance/cb_pickup(WholeBodyIK)
+    visual_target: cup
+    default_instruction: 走到桌子前拿起红色水杯
+    prototypes:
+      - 拿起桌上的水杯
+      - 把红色水杯拿起来
+      - 抓取杯子并举起
+      - 端起水杯
+      - 帮我拿桌上的杯子
+      - pick up the red cup on the table
+      - grasp and lift the cup
+    timeout_s: 32.0
+    visual_isaac_mission: task05
+
+  stairs:
+    id: 1
+    zh_name: 上下楼梯
+    en_name: climb up and down stairs
+    default_terrain: stairs
+    direct_controller: Action_research/WBC/Whole_body_control(AlternatingStairs)
+    visual_target: stairs
+    default_instruction: 走上楼梯并安全下楼
+    prototypes:
+      - 上下楼梯
+      - 爬上楼梯然后走下来
+      - 上楼再下楼
+      - 跨过台阶上下楼
+      - 走上台阶
+      - walk up and down the stairs
+      - climb the staircase
+    timeout_s: 60.0
+    visual_isaac_mission: task03
+
+  enter_room:
+    id: 2
+    zh_name: 进入房间
+    en_name: enter the room
+    default_terrain: doorway_room
+    direct_controller: Action_research/Action/G1_Walk+G1_Turning(g1_flat_1.onnx)
+    visual_target: doorway
+    default_instruction: 穿过门口进入房间内部
+    prototypes:
+      - 进入前面的房间
+      - 穿过门走进屋里
+      - 进房间走到里面
+      - 穿过门口进入室内
+      - 走进屋子
+      - enter the room through the doorway
+      - walk through the door into the room
+    timeout_s: 30.0
+    visual_isaac_mission: task01
+
+  jump_obstacle:
+    id: 3
+    zh_name: 跳跃过障碍
+    en_name: jump over the obstacle
+    default_terrain: low_obstacle
+    direct_controller: Action_research/MPC/Low_Level_balance(ppo_v2+JumpSkill) / WBC(Jump)
+    visual_target: hurdle
+    default_instruction: 走向前方障碍物并跳跃过去
+    prototypes:
+      - 跳跃过障碍物
+      - 跳过前面的栏杆障碍
+      - 往前走并跳过去
+      - 跃过地上的障碍
+      - 跨越前面的矮栏杆
+      - jump over the obstacle ahead
+      - leap over the hurdle
+    timeout_s: 28.0
+    visual_isaac_mission: null
+
+  avoid_obstacle:
+    id: 4
+    zh_name: 自主避障与目标趋近
+    en_name: avoid obstacles and reach goal
+    default_terrain: pillars
+    direct_controller: Action_research/Action/G1_Walk+G1_Turning(g1_flat_1.onnx)
+    visual_target: pillars
+    default_instruction: 绕过前方柱子到达绿色目标点
+    prototypes:
+      - 绕过障碍物到达目标点
+      - 自主避障走到终点
+      - 避开柱子向前走
+      - 走到绿色目标标志处
+      - 蛇形绕过柱子
+      - avoid the obstacles and reach the green goal
+      - navigate around pillars to target
+    timeout_s: 35.0
+    visual_isaac_mission: task02
+
+  wave_stand:
+    id: 5
+    zh_name: 站立挥手
+    en_name: stand and wave
+    default_terrain: flat
+    direct_controller: Action_research/Action/G1_Waving(WavePlan+StateMachine)
+    visual_target: open_floor
+    default_instruction: 原地保持平衡并挥手打招呼
+    prototypes:
+      - 原地站稳并挥手打招呼
+      - 停下来挥挥手
+      - 举手打招呼
+      - 向前面挥手致意
+      - stand still and wave hand
+      - stop and greet by waving
+    timeout_s: 15.0
+    visual_isaac_mission: null
+
+  jump_vertical:
+    id: 3
+    zh_name: 原地屈膝跳跃
+    en_name: vertical jump in place
+    default_terrain: flat
+    direct_controller: Action_research/WBC/Whole_body_control(Jump, jump_dt=0.002)
+    visual_target: open_floor
+    default_instruction: 原地蹲下起跳并双脚平稳落地
+    prototypes:
+      - 原地跳一下
+      - 原地起跳
+      - 屈膝跳跃
+      - 向上跳起来
+      - jump up in place
+      - do a vertical jump
+    timeout_s: 12.0
+    visual_isaac_mission: null
+
+  walk_forward:
+    id: 4
+    zh_name: 平地行走
+    en_name: walk forward
+    default_terrain: flat
+    direct_controller: Action_research/Action/G1_Walk(g1_flat_1.onnx)
+    visual_target: open_floor
+    default_instruction: 沿前方平稳行走
+    prototypes:
+      - 往前走几步
+      - 向前走两米
+      - 平地平稳行走
+      - walk forward smoothly
+      - move forward on flat ground
+    timeout_s: 20.0
+    visual_isaac_mission: null
+
+  run_forward:
+    id: 4
+    zh_name: 平地奔跑
+    en_name: run forward
+    default_terrain: flat
+    direct_controller: Action_research/Action/G1_run(g1_run.onnx) + Low_Level_balance
+    visual_target: open_floor
+    default_instruction: 向前匀速跑步前进
+    prototypes:
+      - 向前跑步
+      - 小跑前进
+      - 快速奔跑一段距离
+      - run forward briskly
+      - jog forward
+    timeout_s: 20.0
+    visual_isaac_mission: null
+
+  turn_in_place:
+    id: 4
+    zh_name: 转弯转向
+    en_name: turn direction
+    default_terrain: flat
+    direct_controller: Action_research/Action/G1_Turning + Low_Level_balance(TurnSkill)
+    visual_target: open_floor
+    default_instruction: 平稳转向指定方向
+    prototypes:
+      - 向左转弯
+      - 向右转九十度
+      - 原地转身
+      - turn left
+      - turn right
+    timeout_s: 18.0
+    visual_isaac_mission: null
+
+  stand_hold:
+    id: 5
+    zh_name: 原地平衡站立
+    en_name: balanced standing
+    default_terrain: flat
+    direct_controller: Action_research/WBC/Whole_body_control(Standing) / G1_Walk
+    visual_target: open_floor
+    default_instruction: 保持静止双足平衡站立
+    prototypes:
+      - 原地站好别动
+      - 停下保持站立
+      - 保持平衡站立
+      - stand still and balance
+      - stop and hold stance
+    timeout_s: 10.0
+    visual_isaac_mission: null
+
+  complex_terrain:
+    id: 4
+    zh_name: 复杂地形综合穿越
+    en_name: traverse complex rough terrain
+    default_terrain: complex_rough
+    direct_controller: Action_research/MPC/Low_Level_balance(SkillComposer+Residual+ppo_v2) + WBC(HardLocomotion)
+    visual_target: rough_course
+    default_instruction: 在复杂斜坡与起伏障碍地形上保持平衡并自主穿越
+    prototypes:
+      - 走过复杂地形
+      - 在斜坡和凹凸不平的地面上走过去
+      - 穿越崎岖地形和障碍到达终点
+      - 走上斜坡并越过起伏地面绕过柱子
+      - traverse the complex rough terrain and slope
+      - walk across the uneven terrain and obstacles
+    timeout_s: 48.0
+    visual_isaac_mission: null

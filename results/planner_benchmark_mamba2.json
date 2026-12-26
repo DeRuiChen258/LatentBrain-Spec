@@ -1,0 +1,89 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "checkpoint": "checkpoints/g1_mamba2/last.pt",
+  "param_summary": {
+    "trainable_core_params": 6999700,
+    "trainable_core_M": 7.0,
+    "ema_shadow_params": 1338115,
+    "vision_backbone": "dinov2_small",
+    "vision_backbone_frozen_params": 22056576,
+    "vision_backbone_M": 22.057,
+    "total_inference_params": 29056276,
+    "total_inference_M": 29.056,
+    "within_5M_to_30M_budget": true
+  },
+  "benchmarks": [
+    {
+      "method": "cem",
+      "num_samples": 256,
+      "horizon": 8,
+      "num_iterations": 4,
+      "bf16": true,
+      "p50_ms": 205.86,
+      "p95_ms": 206.39,
+      "p99_ms": 206.41,
+      "mean_hz": 4.9,
+      "peak_vram_mb": 515.1
+    },
+    {
+      "method": "cem",
+      "num_samples": 384,
+      "horizon": 10,
+      "num_iterations": 5,
+      "bf16": true,
+      "p50_ms": 485.58,
+      "p95_ms": 488.39,
+      "p99_ms": 489.41,
+      "mean_hz": 2.1,
+      "peak_vram_mb": 747.6
+    },
+    {
+      "method": "cem",
+      "num_samples": 512,
+      "horizon": 12,
+      "num_iterations": 5,
+      "bf16": true,
+      "p50_ms": 796.23,
+      "p95_ms": 799.94,
+      "p99_ms": 800.13,
+      "mean_hz": 1.3,
+      "peak_vram_mb": 979.5
+    },
+    {
+      "method": "mppi",
+      "num_samples": 384,
+      "horizon": 10,
+      "num_iterations": 4,
+      "bf16": true,
+      "p50_ms": 399.18,
+      "p95_ms": 399.48,
+      "p99_ms": 399.59,
+      "mean_hz": 2.5,
+      "peak_vram_mb": 747.6
+    },
+    {
+      "method": "mppi",
+      "num_samples": 512,
+      "horizon": 15,
+      "num_iterations": 4,
+      "bf16": true,
+      "p50_ms": 821.33,
+      "p95_ms": 822.2,
+      "p99_ms": 822.47,
+      "mean_hz": 1.2,
+      "peak_vram_mb": 979.6
+    },
+    {
+      "method": "cem",
+      "num_samples": 384,
+      "horizon": 10,
+      "num_iterations": 5,
+      "bf16": false,
+      "p50_ms": 504.4,
+      "p95_ms": 506.2,
+      "p99_ms": 506.54,
+      "mean_hz": 2.0,
+      "peak_vram_mb": 738.2
+    }
+  ]
+}

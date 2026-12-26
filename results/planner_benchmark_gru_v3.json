@@ -1,0 +1,89 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "checkpoint": "checkpoints/g1_gru_v3/last.pt",
+  "param_summary": {
+    "trainable_core_params": 5673428,
+    "trainable_core_M": 5.673,
+    "ema_shadow_params": 1927939,
+    "vision_backbone": "dinov2_small",
+    "vision_backbone_frozen_params": 22056576,
+    "vision_backbone_M": 22.057,
+    "total_inference_params": 27730004,
+    "total_inference_M": 27.73,
+    "within_5M_to_30M_budget": true
+  },
+  "benchmarks": [
+    {
+      "method": "cem",
+      "num_samples": 256,
+      "horizon": 8,
+      "num_iterations": 4,
+      "bf16": true,
+      "p50_ms": 15.6,
+      "p95_ms": 15.74,
+      "p99_ms": 15.9,
+      "mean_hz": 64.1,
+      "peak_vram_mb": 51.0
+    },
+    {
+      "method": "cem",
+      "num_samples": 384,
+      "horizon": 10,
+      "num_iterations": 5,
+      "bf16": true,
+      "p50_ms": 22.77,
+      "p95_ms": 23.02,
+      "p99_ms": 23.89,
+      "mean_hz": 43.8,
+      "peak_vram_mb": 53.7
+    },
+    {
+      "method": "cem",
+      "num_samples": 512,
+      "horizon": 12,
+      "num_iterations": 5,
+      "bf16": true,
+      "p50_ms": 26.94,
+      "p95_ms": 27.13,
+      "p99_ms": 27.17,
+      "mean_hz": 37.1,
+      "peak_vram_mb": 56.8
+    },
+    {
+      "method": "mppi",
+      "num_samples": 384,
+      "horizon": 10,
+      "num_iterations": 4,
+      "bf16": true,
+      "p50_ms": 18.77,
+      "p95_ms": 18.91,
+      "p99_ms": 19.04,
+      "mean_hz": 53.3,
+      "peak_vram_mb": 53.6
+    },
+    {
+      "method": "mppi",
+      "num_samples": 512,
+      "horizon": 15,
+      "num_iterations": 4,
+      "bf16": true,
+      "p50_ms": 27.18,
+      "p95_ms": 27.37,
+      "p99_ms": 27.42,
+      "mean_hz": 36.8,
+      "peak_vram_mb": 56.9
+    },
+    {
+      "method": "cem",
+      "num_samples": 384,
+      "horizon": 10,
+      "num_iterations": 5,
+      "bf16": false,
+      "p50_ms": 30.31,
+      "p95_ms": 30.82,
+      "p99_ms": 30.84,
+      "mean_hz": 32.9,
+      "peak_vram_mb": 50.6
+    }
+  ]
+}

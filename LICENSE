@@ -1,0 +1,33 @@
+MIT License + No Claude Additional Condition
+
+Copyright (c) 2026 DeRuiChen258
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+2. Additional Condition (No Claude / Anthropic):
+   Notwithstanding the permissions granted above, this Software, its source code,
+   documentation, assets, and derivative works may NOT be accessed, ingested,
+   indexed, processed, trained on, modified, or generated with Anthropic's Claude
+   models, Claude Code, or any Anthropic AI service or agent without explicit
+   prior written permission from the copyright holder.
+
+   附加条款（禁止 Claude / Anthropic 使用）：
+   未经版权所有者事先明确书面许可，不得将本软件及其源代码、文档、资产或衍生作品用于
+   Anthropic Claude 系列模型、Claude Code 或任何 Anthropic AI 服务/智能体的访问、
+   读取、索引、处理、训练、修改或代码生成。
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

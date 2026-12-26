@@ -1,0 +1,117 @@
+[
+  {
+    "tag": "08_hurdle_room_cup_s28196",
+    "ok": true,
+    "fell": false,
+    "coll": 0,
+    "vis": true,
+    "t": 52.88,
+    "wall": 108.67,
+    "wm_p50_ms": 45.39,
+    "metrics": {
+      "subtasks_passed": [
+        true,
+        true,
+        true
+      ],
+      "scheduler_transitions": 7,
+      "cup_grasped": true,
+      "cup_max_lift_m": 0.1572,
+      "ftp_phase": "BASE_SUPPORT",
+      "ftp_peak_digits_n": [
+        18.69,
+        4.43,
+        4.45,
+        4.56,
+        7.28
+      ],
+      "ftp_five_digit_hold_s": 7.23,
+      "ftp_peak_left_hand_n": 5.44,
+      "mimic_constraints_active": 12,
+      "max_foot_z_over_hurdle_m": 0.1497,
+      "airborne_s": 0.535,
+      "teleport_count": 0,
+      "final_pos": [
+        6.7028727531433105,
+        0.06620189547538757,
+        0.5563198924064636
+      ]
+    }
+  },
+  {
+    "tag": "08_hurdle_room_cup_s202655",
+    "ok": true,
+    "fell": false,
+    "coll": 0,
+    "vis": true,
+    "t": 51.55,
+    "wall": 105.05,
+    "wm_p50_ms": 44.77,
+    "metrics": {
+      "subtasks_passed": [
+        true,
+        true,
+        true
+      ],
+      "scheduler_transitions": 7,
+      "cup_grasped": true,
+      "cup_max_lift_m": 0.1593,
+      "ftp_phase": "BASE_SUPPORT",
+      "ftp_peak_digits_n": [
+        16.59,
+        4.87,
+        3.45,
+        3.84,
+        5.71
+      ],
+      "ftp_five_digit_hold_s": 6.57,
+      "ftp_peak_left_hand_n": 22.61,
+      "mimic_constraints_active": 12,
+      "max_foot_z_over_hurdle_m": 0.1942,
+      "airborne_s": 0.525,
+      "teleport_count": 0,
+      "final_pos": [
+        6.702320098876953,
+        0.07517563551664352,
+        0.5487764477729797
+      ]
+    }
+  },
+  {
+    "tag": "07_cup_from_spawn_s202655",
+    "ok": true,
+    "fell": false,
+    "coll": 0,
+    "vis": true,
+    "t": 39.54,
+    "wall": 88.46,
+    "wm_p50_ms": 85.42,
+    "metrics": {
+      "subtasks_passed": [
+        true
+      ],
+      "scheduler_transitions": 42,
+      "cup_grasped": true,
+      "cup_max_lift_m": 0.1274,
+      "ftp_phase": "LIFT",
+      "ftp_peak_digits_n": [
+        11.81,
+        3.56,
+        4.79,
+        3.55,
+        4.38
+      ],
+      "ftp_five_digit_hold_s": 15.585,
+      "ftp_peak_left_hand_n": 0.0,
+      "mimic_constraints_active": 12,
+      "max_foot_z_over_hurdle_m": 0.0829,
+      "airborne_s": 0.0,
+      "teleport_count": 0,
+      "final_pos": [
+        6.6977667808532715,
+        -0.03170906379818916,
+        0.5931699872016907
+      ]
+    }
+  }
+]

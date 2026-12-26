@@ -1,0 +1,550 @@
+{
+  "master_seed": 202620,
+  "total": 14,
+  "passed": 14,
+  "pass_rate": 1.0,
+  "wall_time_s": 101.78,
+  "output_dir": "results/runs/isaac_random_audit/audit_seed202620",
+  "cases": [
+    {
+      "seq": 1,
+      "tag": "case1_enter_room",
+      "expected_mode": "CASE_1_DIRECT_SKILL",
+      "mode_match": true,
+      "instruction": "从蓝门走进前面的屋子里",
+      "seed": 41900,
+      "terrain_type": "doorway_room",
+      "execution_mode": "CASE_1_DIRECT_SKILL",
+      "mode_reason": "明确地形为「门口与室内房间」、单一标准意图「enter_room」，经第一视角视觉确认后直接调用 Action_research/Action/G1_Walk+G1_Turning(g1_flat_1.onnx)",
+      "subtasks": [
+        "enter_room"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认房间门口：距门约 2.03m，通道中心方位 +1.3°",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 6.0,
+      "wall_time_s": 3.06,
+      "planner_p50_ms": 88.4,
+      "metrics": {
+        "subtasks_passed": [
+          true
+        ],
+        "scheduler_transitions": 2,
+        "cup_grasped": false,
+        "cup_max_lift_m": 0.0,
+        "max_foot_z_over_hurdle_m": 0.0,
+        "airborne_s": 0.0,
+        "final_pos": [
+          6.220428943634033,
+          -0.20453761518001556,
+          0.7371580600738525
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/01_case1_enter_room_s41900.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/01_case1_enter_room_s41900_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 2,
+      "tag": "case2_complex_rough",
+      "expected_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_match": true,
+      "instruction": "在斜坡和凹凸不平的复杂地形上走过去绕过柱子",
+      "seed": 81547,
+      "terrain_type": "complex_rough",
+      "execution_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_reason": "指令明确涉及复杂/起伏地形（斜坡、不平地面、综合障碍），先明确地形与目标并在 Low_Level_balance（残差平衡+技能调度器+组合器）基础上执行动作组合",
+      "subtasks": [
+        "complex_terrain"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认复杂起伏地形：前方坡面/起伏区 1.26m，高度起伏 0.11m（启用 Low_Level_balance 动作组合）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 12.4,
+      "wall_time_s": 8.47,
+      "planner_p50_ms": 81.3,
+      "metrics": {
+        "final_x_m": 10.37,
+        "finish_x_m": 10.6
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/02_case2_complex_rough_s81547.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/02_case2_complex_rough_s81547_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 3,
+      "tag": "case2_compound_hurdle_room",
+      "expected_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_match": true,
+      "instruction": "先跳过前面的栏杆障碍，再穿过门口进入房间",
+      "seed": 44173,
+      "terrain_type": "compound_arena",
+      "execution_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_reason": "指令包含多阶段复合目标（jump_obstacle → enter_room），先明确各段地形与目标，再基于 Low_Level_balance SkillScheduler 进行平滑动作组合",
+      "subtasks": [
+        "jump_obstacle",
+        "enter_room"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认低障碍栏：前方距离 1.93m，方位 -3.0°（准备助跑起跳）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 22.3,
+      "wall_time_s": 14.61,
+      "planner_p50_ms": 75.75,
+      "metrics": {
+        "subtasks_passed": [
+          true,
+          true
+        ],
+        "scheduler_transitions": 2,
+        "cup_grasped": false,
+        "cup_max_lift_m": 0.0,
+        "max_foot_z_over_hurdle_m": 0.2353,
+        "airborne_s": 0.345,
+        "final_pos": [
+          5.9901838302612305,
+          0.046915508806705475,
+          0.7495083808898926
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/03_case2_compound_hurdle_room_s44173.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/03_case2_compound_hurdle_room_s44173_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 4,
+      "tag": "case2_compound_walk_turn_wave",
+      "expected_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_match": true,
+      "instruction": "先往前走两米，再向左转六十度，最后挥手打招呼",
+      "seed": 90552,
+      "terrain_type": "compound_arena",
+      "execution_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_reason": "指令包含多阶段复合目标（walk_forward → turn_in_place → wave_stand），先明确各段地形与目标，再基于 Low_Level_balance SkillScheduler 进行平滑动作组合",
+      "subtasks": [
+        "walk_forward",
+        "turn_in_place",
+        "wave_stand"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认安全操作空间：前方净空 4.50m（允许执行动作）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 10.7,
+      "wall_time_s": 5.83,
+      "planner_p50_ms": 88.38,
+      "metrics": {
+        "subtasks_passed": [
+          true,
+          true,
+          true
+        ],
+        "scheduler_transitions": 27,
+        "cup_grasped": false,
+        "cup_max_lift_m": 0.0,
+        "max_foot_z_over_hurdle_m": 0.0,
+        "airborne_s": 0.0,
+        "final_pos": [
+          -0.2835342586040497,
+          0.42567873001098633,
+          0.771852970123291
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/04_case2_compound_walk_turn_wave_s90552.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/04_case2_compound_walk_turn_wave_s90552_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 5,
+      "tag": "case1_pick_cup",
+      "expected_mode": "CASE_1_DIRECT_SKILL",
+      "mode_match": true,
+      "instruction": "Pick up the red cup on the table",
+      "seed": 78692,
+      "terrain_type": "table_cup",
+      "execution_mode": "CASE_1_DIRECT_SKILL",
+      "mode_reason": "明确地形为「桌面水杯场景」、单一标准意图「pick_cup」，经第一视角视觉确认后直接调用 Action_research/G1_Walk + Low_Level_balance/cb_pickup(WholeBodyIK)",
+      "subtasks": [
+        "pick_cup"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认红色水杯：前方 1.30m，侧偏 -0.04m，方位 -1.8°",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 6.3,
+      "wall_time_s": 4.5,
+      "planner_p50_ms": 73.37,
+      "metrics": {
+        "subtasks_passed": [
+          true
+        ],
+        "scheduler_transitions": 5,
+        "cup_grasped": true,
+        "cup_max_lift_m": 0.2033,
+        "max_foot_z_over_hurdle_m": 0.0,
+        "airborne_s": 0.0,
+        "final_pos": [
+          6.717227458953857,
+          0.0005150322103872895,
+          0.7126176953315735
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/05_case1_pick_cup_s78692.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/05_case1_pick_cup_s78692_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 6,
+      "tag": "case1_avoid_obstacle",
+      "expected_mode": "CASE_1_DIRECT_SKILL",
+      "mode_match": true,
+      "instruction": "绕过前面的柱子到达绿色目标点",
+      "seed": 7085,
+      "terrain_type": "pillars",
+      "execution_mode": "CASE_1_DIRECT_SKILL",
+      "mode_reason": "明确地形为「柱阵避障地形」、单一标准意图「avoid_obstacle」，经第一视角视觉确认后直接调用 Action_research/Action/G1_Walk+G1_Turning(g1_flat_1.onnx)",
+      "subtasks": [
+        "avoid_obstacle"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认柱阵障碍：最近障碍 1.55m（方位 +3.0°），推荐通道 -31.5°",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 8.5,
+      "wall_time_s": 4.26,
+      "planner_p50_ms": 84.86,
+      "metrics": {
+        "subtasks_passed": [
+          true
+        ],
+        "scheduler_transitions": 2,
+        "cup_grasped": false,
+        "cup_max_lift_m": 0.0,
+        "max_foot_z_over_hurdle_m": 0.0,
+        "airborne_s": 0.0,
+        "final_pos": [
+          5.287937641143799,
+          4.887655735015869,
+          0.7315638065338135
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/06_case1_avoid_obstacle_s7085.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/06_case1_avoid_obstacle_s7085_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 7,
+      "tag": "case2_compound_room_cup",
+      "expected_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_match": true,
+      "instruction": "Enter the room through the doorway and then pick up the red cup",
+      "seed": 96330,
+      "terrain_type": "compound_arena",
+      "execution_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_reason": "指令包含多阶段复合目标（enter_room → pick_cup），先明确各段地形与目标，再基于 Low_Level_balance SkillScheduler 进行平滑动作组合",
+      "subtasks": [
+        "enter_room",
+        "pick_cup"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认房间门口：距门约 1.96m，通道中心方位 +2.3°",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 11.2,
+      "wall_time_s": 6.8,
+      "planner_p50_ms": 82.4,
+      "metrics": {
+        "subtasks_passed": [
+          true,
+          true
+        ],
+        "scheduler_transitions": 7,
+        "cup_grasped": true,
+        "cup_max_lift_m": 0.1911,
+        "max_foot_z_over_hurdle_m": 0.0,
+        "airborne_s": 0.0,
+        "final_pos": [
+          6.698428153991699,
+          -0.004238497000187635,
+          0.7093192338943481
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/07_case2_compound_room_cup_s96330.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/07_case2_compound_room_cup_s96330_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 8,
+      "tag": "case1_wave",
+      "expected_mode": "CASE_1_DIRECT_SKILL",
+      "mode_match": true,
+      "instruction": "停下来用右手挥挥手致意",
+      "seed": 19338,
+      "terrain_type": "flat",
+      "execution_mode": "CASE_1_DIRECT_SKILL",
+      "mode_reason": "明确地形为「平坦地面」、单一标准意图「wave_stand」，经第一视角视觉确认后直接调用 Action_research/Action/G1_Waving(WavePlan+StateMachine)",
+      "subtasks": [
+        "wave_stand"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认安全操作空间：前方净空 4.50m（允许执行动作）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 4.8,
+      "wall_time_s": 2.73,
+      "planner_p50_ms": 88.87,
+      "metrics": {
+        "subtasks_passed": [
+          true
+        ],
+        "scheduler_transitions": 1,
+        "cup_grasped": false,
+        "cup_max_lift_m": 0.0,
+        "max_foot_z_over_hurdle_m": 0.0,
+        "airborne_s": 0.0,
+        "final_pos": [
+          -2.807410478591919,
+          0.05641116201877594,
+          0.7709803581237793
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/08_case1_wave_s19338.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/08_case1_wave_s19338_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 9,
+      "tag": "case2_parallel_walk_wave",
+      "expected_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_match": true,
+      "instruction": "Walk forward while waving hello",
+      "seed": 74114,
+      "terrain_type": "flat",
+      "execution_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_reason": "指令要求并行动作组合（walk_forward + wave），通过 Low_Level_balance compose_parallel 在下肢平衡基础上叠加动作",
+      "subtasks": [
+        "walk_forward"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认安全操作空间：前方净空 4.50m（允许执行动作）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 5.2,
+      "wall_time_s": 2.68,
+      "planner_p50_ms": 90.4,
+      "metrics": {
+        "subtasks_passed": [
+          true
+        ],
+        "scheduler_transitions": 2,
+        "cup_grasped": false,
+        "cup_max_lift_m": 0.0,
+        "max_foot_z_over_hurdle_m": 0.0,
+        "airborne_s": 0.0,
+        "final_pos": [
+          -0.2188764065504074,
+          0.36041292548179626,
+          0.7661570906639099
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/09_case2_parallel_walk_wave_s74114.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/09_case2_parallel_walk_wave_s74114_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 10,
+      "tag": "case2_compound_hurdle_room_cup",
+      "expected_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_match": true,
+      "instruction": "Jump over the hurdle ahead, then enter the room, and finally pick up the red cup on the table",
+      "seed": 91056,
+      "terrain_type": "compound_arena",
+      "execution_mode": "CASE_2_COMPLEX_COMPOSED",
+      "mode_reason": "指令包含多阶段复合目标（jump_obstacle → enter_room → pick_cup），先明确各段地形与目标，再基于 Low_Level_balance SkillScheduler 进行平滑动作组合",
+      "subtasks": [
+        "jump_obstacle",
+        "enter_room",
+        "pick_cup"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认低障碍栏：前方距离 2.01m，方位 -0.6°（准备助跑起跳）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 28.9,
+      "wall_time_s": 19.08,
+      "planner_p50_ms": 73.83,
+      "metrics": {
+        "subtasks_passed": [
+          true,
+          true,
+          true
+        ],
+        "scheduler_transitions": 11,
+        "cup_grasped": true,
+        "cup_max_lift_m": 0.203,
+        "max_foot_z_over_hurdle_m": 0.2353,
+        "airborne_s": 0.34,
+        "final_pos": [
+          6.765432834625244,
+          -0.010878501459956169,
+          0.7153555750846863
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/10_case2_compound_hurdle_room_cup_s91056.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/10_case2_compound_hurdle_room_cup_s91056_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 11,
+      "tag": "case1_jump_vertical",
+      "expected_mode": "CASE_1_DIRECT_SKILL",
+      "mode_match": true,
+      "instruction": "在平地上向上跳起来",
+      "seed": 91569,
+      "terrain_type": "flat",
+      "execution_mode": "CASE_1_DIRECT_SKILL",
+      "mode_reason": "明确地形为「平坦地面」、单一标准意图「jump_vertical」，经第一视角视觉确认后直接调用 Action_research/WBC/Whole_body_control(Jump, jump_dt=0.002)",
+      "subtasks": [
+        "jump_vertical"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认安全操作空间：前方净空 4.50m（允许执行动作）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 2.1,
+      "wall_time_s": 1.41,
+      "planner_p50_ms": 81.46,
+      "metrics": {
+        "airborne_s": 0.33,
+        "max_both_feet_z_m": 0.1959
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/11_case1_jump_vertical_s91569.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/11_case1_jump_vertical_s91569_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 12,
+      "tag": "case1_stairs",
+      "expected_mode": "CASE_1_DIRECT_SKILL",
+      "mode_match": true,
+      "instruction": "上下楼梯",
+      "seed": 47008,
+      "terrain_type": "stairs",
+      "execution_mode": "CASE_1_DIRECT_SKILL",
+      "mode_reason": "明确地形为「楼梯台阶地形」、单一标准意图「stairs」，经第一视角视觉确认后直接调用 Action_research/WBC/Whole_body_control(AlternatingStairs)",
+      "subtasks": [
+        "stairs"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认楼梯台阶：前方距台阶 1.24m，高度落差观测 0.38m（切换至 WBC AlternatingStairs）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 17.7,
+      "wall_time_s": 14.94,
+      "planner_p50_ms": 63.67,
+      "metrics": {
+        "max_pelvis_z_m": 1.2644,
+        "reached_peak": true,
+        "descended": true
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/12_case1_stairs_s47008.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/12_case1_stairs_s47008_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 13,
+      "tag": "case1_jump_obstacle",
+      "expected_mode": "CASE_1_DIRECT_SKILL",
+      "mode_match": true,
+      "instruction": "跳过前面的橙色栏杆障碍",
+      "seed": 82478,
+      "terrain_type": "low_obstacle",
+      "execution_mode": "CASE_1_DIRECT_SKILL",
+      "mode_reason": "明确地形为「低障碍栏地形」、单一标准意图「jump_obstacle」，经第一视角视觉确认后直接调用 Action_research/MPC/Low_Level_balance(ppo_v2+JumpSkill) / WBC(Jump)",
+      "subtasks": [
+        "jump_obstacle"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认低障碍栏：前方距离 2.01m，方位 +4.5°（准备助跑起跳）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 17.0,
+      "wall_time_s": 12.24,
+      "planner_p50_ms": 68.16,
+      "metrics": {
+        "subtasks_passed": [
+          true
+        ],
+        "scheduler_transitions": 0,
+        "cup_grasped": false,
+        "cup_max_lift_m": 0.0,
+        "max_foot_z_over_hurdle_m": 0.2438,
+        "airborne_s": 0.34,
+        "final_pos": [
+          2.4056999683380127,
+          -0.02682390622794628,
+          0.7679356932640076
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/13_case1_jump_obstacle_s82478.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/13_case1_jump_obstacle_s82478_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    },
+    {
+      "seq": 14,
+      "tag": "case1_turn",
+      "expected_mode": "CASE_1_DIRECT_SKILL",
+      "mode_match": true,
+      "instruction": "向左转弯六十度",
+      "seed": 33512,
+      "terrain_type": "flat",
+      "execution_mode": "CASE_1_DIRECT_SKILL",
+      "mode_reason": "明确地形为「平坦地面」、单一标准意图「turn_in_place」，经第一视角视觉确认后直接调用 Action_research/Action/G1_Turning + Low_Level_balance(TurnSkill)",
+      "subtasks": [
+        "turn_in_place"
+      ],
+      "visual_confirmed": true,
+      "visual_summary": "视觉确认安全操作空间：前方净空 4.50m（允许执行动作）",
+      "success": true,
+      "fallen": false,
+      "collision_count": 0,
+      "sim_time_s": 2.1,
+      "wall_time_s": 1.16,
+      "planner_p50_ms": 93.52,
+      "metrics": {
+        "subtasks_passed": [
+          true
+        ],
+        "scheduler_transitions": 2,
+        "cup_grasped": false,
+        "cup_max_lift_m": 0.0,
+        "max_foot_z_over_hurdle_m": 0.0,
+        "airborne_s": 0.0,
+        "final_pos": [
+          -2.5599613189697266,
+          0.08637934178113937,
+          0.7671846747398376
+        ]
+      },
+      "video_path": "results/runs/isaac_random_audit/audit_seed202620/14_case1_turn_s33512.mp4",
+      "storyboard_path": "results/runs/isaac_random_audit/audit_seed202620/14_case1_turn_s33512_storyboard.png",
+      "backend": "IsaacLab3_Newton_InspireFTP_53DoF"
+    }
+  ]
+}

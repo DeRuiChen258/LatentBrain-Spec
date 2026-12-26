@@ -1,0 +1,26 @@
+planner:
+  method: cem
+  horizon: 10
+  num_samples: 384
+  num_elites: 48
+  num_iterations: 5
+  num_prior_samples: 48
+  momentum: 0.1
+  min_std: 0.05
+  max_std: 0.8
+  temperature: 0.5
+  gamma: 0.98
+  use_bf16: true
+  action_low: -1.0
+  action_high: 1.0
+
+runtime:
+  control_hz: 50.0
+  physics_hz: 200.0
+  planner_hz: 10.0
+  plan_ttl_s: 0.50
+  max_vx_mps: 1.1
+  max_vy_mps: 0.35
+  max_vyaw_rps: 0.95
+  max_tilt_rad: 0.75
+  min_pelvis_z_m: 0.44
